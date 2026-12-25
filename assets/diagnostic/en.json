@@ -43,7 +43,7 @@
   "title": "Start with an honest answer",
   "intro": "24 questions across six domains, about ten minutes. For each question, pick the statement that best describes how things work today, not how they should work.",
   "facts": [
-   "Aligned with ISO/IEC 42001:2023 and the NIST AI Risk Management Framework",
+   "9 questions based on ISO/IEC 42001, 5 on the NIST AI RMF and 10 on ITGT's own approach",
    "Results appear on screen; no email address required",
    "You can switch language at any point and keep your answers"
   ],
@@ -96,7 +96,8 @@
   "allgood": "Every control you were asked about is working. Your next step is independent verification.",
   "top": "Level 5 needs independent evidence, so this self-assessment stops at Level 4.",
   "std": "Standards view",
-  "stdP": "An indicative reading of your answers against the two frameworks. It is not an audit or a statement of conformity.",
+  "itgt": "ITGT approach",
+  "stdP": "An indicative reading of the 14 questions linked to the two frameworks. The 10 ITGT questions are not counted here. It is not an audit or a statement of conformity.",
   "iso": "ISO/IEC 42001:2023",
   "nist": "NIST AI RMF 1.0",
   "cta": "Discuss this result with us",
@@ -118,6 +119,7 @@
    ],
    "na": 0,
    "p": 1,
+   "src": "ISO",
    "q": "Do you have a policy that governs how AI is developed, bought and used?",
    "o": [
     "There is no policy; each team sets its own rules.",
@@ -126,28 +128,6 @@
     "The policy is applied across the organization, and exceptions are recorded and approved."
    ],
    "a": "Get a two-page AI policy approved by top management, with a named owner and an exception process."
-  },
-  {
-   "id": "s2",
-   "d": 0,
-   "iso": [
-    "6.2",
-    "A.6.1.2",
-    "A.9.3"
-   ],
-   "nist": [
-    "MAP 1.3"
-   ],
-   "na": 0,
-   "p": 3,
-   "q": "How are AI objectives linked to your business strategy?",
-   "o": [
-    "There are no AI objectives; projects start on individual initiative.",
-    "Goals are discussed, but nothing is written down.",
-    "Written objectives exist, with no measures or owners attached.",
-    "Every objective has a measure, an owner and a deadline, and progress is tracked."
-   ],
-   "a": "Set three to five AI objectives with a measure, an owner and a deadline, and tie each to a strategic priority."
   },
   {
    "id": "s3",
@@ -163,6 +143,7 @@
    ],
    "na": 0,
    "p": 1,
+   "src": "ISO",
    "q": "Who is accountable for AI decisions?",
    "o": [
     "It is unclear who approves an AI system or answers for its results.",
@@ -184,6 +165,7 @@
    ],
    "na": 0,
    "p": 1,
+   "src": "NIST",
    "q": "Do you know which AI systems are in use across the organization?",
    "o": [
     "No. There is no list.",
@@ -192,6 +174,23 @@
     "The inventory covers built, bought and embedded AI, with an owner, a purpose and a risk class for each."
    ],
    "a": "Build one inventory covering built, bought and embedded AI, and record the owner, purpose and risk class of each."
+  },
+  {
+   "id": "t1",
+   "d": 0,
+   "iso": [],
+   "nist": [],
+   "na": 0,
+   "p": 1,
+   "src": "ITGT",
+   "q": "How does AI reach your board or executive committee?",
+   "o": [
+    "It does not reach them.",
+    "It comes up when there is news or a problem.",
+    "It is presented regularly, for information only.",
+    "It is a standing agenda item where they decide what to approve, fund or stop."
+   ],
+   "a": "Put AI on the board agenda every quarter as a decision item: what to approve, what to fund, what to stop."
   },
   {
    "id": "r1",
@@ -206,6 +205,7 @@
    ],
    "na": 0,
    "p": 1,
+   "src": "ISO",
    "q": "How do you assess the risks of AI systems?",
    "o": [
     "AI risks are not assessed.",
@@ -228,6 +228,7 @@
    ],
    "na": 0,
    "p": 2,
+   "src": "ISO",
    "q": "Do you evaluate how your AI systems affect people and society?",
    "o": [
     "This has never been considered.",
@@ -250,6 +251,7 @@
    ],
    "na": 0,
    "p": 1,
+   "src": "NIST",
    "q": "How ready are you for AI regulation such as the EU AI Act, KVKK and GDPR?",
    "o": [
     "We have not looked at which rules apply to us.",
@@ -260,49 +262,38 @@
    "a": "Determine your role and the risk class of each system, then turn the gaps into a dated compliance plan."
   },
   {
-   "id": "r4",
+   "id": "t2",
    "d": 1,
-   "iso": [
-    "8.1",
-    "A.10.2",
-    "A.10.3"
-   ],
-   "nist": [
-    "GOVERN 6.1",
-    "MANAGE 3.1"
-   ],
+   "iso": [],
+   "nist": [],
    "na": 0,
-   "p": 2,
-   "q": "How do you manage AI that comes from suppliers and partners?",
+   "p": 3,
+   "src": "ITGT",
+   "q": "How do you handle overlapping requirements such as ISO 42001, ISO 27001, KVKK and the EU AI Act?",
    "o": [
-    "Supplier AI is not reviewed separately.",
-    "We rely on standard contracts and supplier statements.",
-    "AI questions are part of supplier selection, but applied unevenly.",
-    "Responsibilities, documentation and incident duties are set in contracts, and critical suppliers are monitored."
+    "We have not looked at them together.",
+    "Each team handles its own requirement separately.",
+    "Overlaps are mapped, but controls and evidence are still kept separately.",
+    "One control set serves all of them, and evidence is collected once."
    ],
-   "a": "Add AI clauses to contracts covering responsibilities, documentation, incident notice and data use."
+   "a": "Map all requirements to one control set, so that each piece of evidence is collected once and used many times."
   },
   {
-   "id": "d1",
+   "id": "t3",
    "d": 2,
-   "iso": [
-    "A.4.3",
-    "A.7.3",
-    "A.7.5"
-   ],
-   "nist": [
-    "MAP 2.3"
-   ],
-   "na": 1,
-   "p": 2,
-   "q": "Do you know where the data behind your AI models comes from?",
+   "iso": [],
+   "nist": [],
+   "na": 0,
+   "p": 1,
+   "src": "ITGT",
+   "q": "When an AI project needs data, who decides whether it can be used?",
    "o": [
-    "Sources are not recorded.",
-    "The model team knows the sources, but they are not documented.",
-    "Sources and usage rights are documented for some models.",
-    "Origin, rights and changes are recorded for every model and can be traced."
+    "Nobody in particular; the team uses what it can reach.",
+    "IT decides, mostly on technical grounds.",
+    "Data owners are named, but projects often go around them.",
+    "A business data owner decides against clear criteria, within a set time."
    ],
-   "a": "Document the origin, usage rights and change history of the data behind each critical model."
+   "a": "Name a business owner for each critical data set and give them clear criteria and a deadline for AI requests."
   },
   {
    "id": "d2",
@@ -312,10 +303,12 @@
     "A.7.6"
    ],
    "nist": [
+    "MAP 2.3",
     "MEASURE 2.11"
    ],
    "na": 1,
    "p": 2,
+   "src": "ISO",
    "q": "How do you ensure that training and test data are fit for purpose?",
    "o": [
     "Data quality is left to whoever builds the model.",
@@ -336,6 +329,7 @@
    ],
    "na": 0,
    "p": 1,
+   "src": "NIST",
    "q": "How is personal and confidential data protected in AI systems?",
    "o": [
     "There is no measure specific to AI.",
@@ -346,47 +340,45 @@
    "a": "Make privacy and security review a mandatory step for every AI project, before any data is used."
   },
   {
-   "id": "d4",
+   "id": "t4",
    "d": 2,
-   "iso": [
-    "A.9.2",
-    "A.9.4"
-   ],
-   "nist": [
-    "GOVERN 1.4"
-   ],
+   "iso": [],
+   "nist": [],
    "na": 0,
    "p": 1,
-   "q": "What controls apply when employees use generative AI tools?",
+   "src": "ITGT",
+   "q": "What do you know about the AI tools employees use on their own?",
    "o": [
-    "Use is open and nobody monitors it.",
-    "Staff have been warned, but there are no clear rules.",
-    "There is an approved tool list and a usage rule; compliance is not checked.",
-    "Approved tools, data-sharing limits and technical controls work together, and use is monitored."
+    "Nothing; we have not looked.",
+    "We know it happens, but not where or with which data.",
+    "There are rules and an approved tool list, but actual use is not checked.",
+    "Use is visible, approved alternatives are offered and sensitive data is technically blocked."
    ],
-   "a": "Publish an approved tool list and a one-page rule on which data must never be entered, and back it with technical controls."
+   "a": "Find out which AI tools are really in use, offer an approved alternative and block sensitive data technically."
   },
   {
-   "id": "m1",
+   "id": "r4",
    "d": 3,
    "iso": [
-    "A.6.1.3",
-    "A.6.2.2",
-    "A.6.2.3"
+    "8.1",
+    "A.10.2",
+    "A.10.3"
    ],
    "nist": [
-    "MAP 1.6"
+    "GOVERN 6.1",
+    "MANAGE 3.1"
    ],
-   "na": 1,
-   "p": 3,
-   "q": "How are AI systems specified and designed?",
+   "na": 0,
+   "p": 2,
+   "src": "ISO",
+   "q": "How do you manage AI that comes from suppliers and partners?",
    "o": [
-    "Development starts without written requirements.",
-    "Requirements are agreed verbally or in scattered notes.",
-    "A design process is defined, but documentation varies by team.",
-    "Purpose, limits, requirements and design choices are documented for every system."
+    "Supplier AI is not reviewed separately.",
+    "We rely on standard contracts and supplier statements.",
+    "AI questions are part of supplier selection, but applied unevenly.",
+    "Responsibilities, documentation and incident duties are set in contracts, and critical suppliers are monitored."
    ],
-   "a": "Introduce one design record per system covering purpose, limits, requirements and key design choices."
+   "a": "Add AI clauses to contracts covering responsibilities, documentation, incident notice and data use."
   },
   {
    "id": "m2",
@@ -401,6 +393,7 @@
    ],
    "na": 0,
    "p": 2,
+   "src": "ISO",
    "q": "What must an AI system pass before it goes live?",
    "o": [
     "There is no approval step.",
@@ -411,70 +404,64 @@
    "a": "Set a release gate with written criteria for performance, fairness and security, and a named approver."
   },
   {
-   "id": "m3",
+   "id": "m5",
    "d": 3,
    "iso": [
-    "8.1",
+    "10.2",
     "A.6.2.6",
-    "A.6.2.8"
+    "A.6.2.8",
+    "A.8.4"
    ],
    "nist": [
     "MEASURE 2.4",
+    "MANAGE 2.4",
     "MANAGE 4.1"
    ],
    "na": 0,
    "p": 2,
-   "q": "How do you monitor AI systems in operation?",
+   "src": "NIST",
+   "q": "What happens when a live AI system drifts or fails?",
    "o": [
-    "There is no monitoring after launch.",
+    "We would probably not notice; there is no monitoring or plan.",
     "We react when someone reports a problem.",
-    "Critical systems are monitored, without defined thresholds.",
-    "All systems have thresholds, alerts and event logs, and deviations are investigated."
+    "Critical systems are monitored and incident steps are written, but not tested.",
+    "Thresholds, alerts and logs are in place; incidents are investigated, users are told and the system can be rolled back."
    ],
-   "a": "Define thresholds, alerts and event logs for every live system, and assign who acts when one is breached."
+   "a": "Define thresholds, alerts and logs for live systems, then write and rehearse the incident and rollback procedure."
   },
   {
-   "id": "m4",
+   "id": "t5",
    "d": 3,
-   "iso": [
-    "10.2",
-    "A.8.4"
-   ],
-   "nist": [
-    "GOVERN 1.7",
-    "MANAGE 2.4"
-   ],
+   "iso": [],
+   "nist": [],
    "na": 0,
    "p": 2,
-   "q": "What happens when an AI system fails or needs to be retired?",
+   "src": "ITGT",
+   "q": "What happens after a successful AI pilot?",
    "o": [
-    "There is no plan.",
-    "The team improvises when it happens.",
-    "Incident and shutdown steps are written, but have not been tested.",
-    "Incidents are logged, users are informed and root causes are corrected; systems can be rolled back."
+    "Usually nothing; pilots stay pilots.",
+    "It grows if someone pushes for it.",
+    "There is a path to production, but ownership and budget are settled late.",
+    "Owner, budget and scaling criteria are agreed before the pilot starts."
    ],
-   "a": "Write and rehearse an incident and shutdown procedure, including rollback and user notification."
+   "a": "Do not start a pilot without an owner, a production budget and written criteria for scaling or stopping."
   },
   {
-   "id": "h1",
+   "id": "t6",
    "d": 4,
-   "iso": [
-    "A.9.3"
-   ],
-   "nist": [
-    "GOVERN 3.2",
-    "MAP 3.5"
-   ],
+   "iso": [],
+   "nist": [],
    "na": 0,
    "p": 1,
-   "q": "When does a person step in to an AI-supported decision?",
+   "src": "ITGT",
+   "q": "Is it clear which AI systems decide and which only recommend?",
    "o": [
-    "It is not defined; outputs are used as they come.",
-    "People check outputs when they have doubts.",
-    "Review points are defined for some systems, but the authority to override is unclear.",
-    "Each relevant system has defined review points and people with the authority to override or stop it."
+    "No, the distinction has never been made.",
+    "People have an idea, but nothing is written.",
+    "It is written for some systems, and who may override them is unclear.",
+    "Every system is classified, with a named person who can override or stop it."
    ],
-   "a": "For each system that affects people, define the review point and who may override or stop it."
+   "a": "Classify every system as deciding or recommending, and name the person who can override or stop it."
   },
   {
    "id": "h2",
@@ -490,6 +477,7 @@
    ],
    "na": 0,
    "p": 2,
+   "src": "ISO",
    "q": "Do people have the skills to use and oversee AI?",
    "o": [
     "There is no training.",
@@ -500,98 +488,105 @@
    "a": "Define the AI skills each role needs and launch mandatory training, starting with decision owners."
   },
   {
-   "id": "h3",
+   "id": "h5",
    "d": 4,
    "iso": [
     "A.3.3",
+    "A.8.2",
     "A.8.3"
    ],
    "nist": [
     "GOVERN 5.1",
+    "MEASURE 2.8",
     "MEASURE 3.3"
    ],
    "na": 0,
    "p": 2,
-   "q": "Can employees and affected people raise concerns about an AI system?",
+   "src": "NIST",
+   "q": "Are people told when AI is involved, and can they object?",
    "o": [
-    "There is no channel.",
-    "Concerns go to general support or a line manager.",
-    "A channel is defined, but few people know about it or trust it.",
-    "Employees and external parties can report safely, and every report is handled within a set time."
+    "No information is given and there is no channel.",
+    "Some teams mention it; concerns go to general support.",
+    "A disclosure rule and a channel exist, but they are applied unevenly.",
+    "People know that AI is involved and what its limits are, and can object safely with a set response time."
    ],
-   "a": "Open a protected reporting channel for employees and external parties, with a set response time."
+   "a": "Tell people where AI is involved in one standard text, and open a protected channel with a set response time."
   },
   {
-   "id": "h4",
+   "id": "t7",
    "d": 4,
-   "iso": [
-    "7.4",
-    "A.8.2",
-    "A.6.2.7"
-   ],
-   "nist": [
-    "MAP 2.2",
-    "MEASURE 2.8"
-   ],
+   "iso": [],
+   "nist": [],
    "na": 0,
    "p": 3,
-   "q": "Are people told when they are dealing with AI, and what its limits are?",
+   "src": "ITGT",
+   "q": "How do teams see AI governance?",
    "o": [
-    "No information is given.",
-    "Some teams mention it at their own discretion.",
-    "A disclosure rule exists, but its application varies.",
-    "Users are told that AI is involved, what it is for, its limits and how to reach a person."
+    "Most do not know it exists.",
+    "As an obstacle; they try to work around it.",
+    "They accept it, but involve it late.",
+    "As support; they involve it early because it speeds up their work."
    ],
-   "a": "Tell users where AI is involved, what its limits are and how to reach a person, using one standard text."
+   "a": "Offer teams a single entry point with quick answers, and join projects at the idea stage instead of at approval."
   },
   {
-   "id": "v1",
+   "id": "t8",
    "d": 5,
-   "iso": [
-    "6.2"
-   ],
-   "nist": [
-    "MAP 1.4",
-    "MAP 3.1"
-   ],
+   "iso": [],
+   "nist": [],
    "na": 0,
    "p": 2,
-   "q": "How do you decide whether an AI initiative is worth it?",
+   "src": "ITGT",
+   "q": "Who answers for the benefit of an AI system after it goes live?",
    "o": [
-    "There is no business case.",
-    "The expected benefit is described in general terms.",
-    "A business case is prepared for large projects, without a baseline.",
-    "Every initiative starts with a baseline, expected benefit, full cost and a non-AI alternative."
+    "Nobody; the project closes at launch.",
+    "The project team, informally.",
+    "A business owner is named, but the benefit is not measured against a baseline.",
+    "A business owner reports the realized benefit against the baseline and the full cost."
    ],
-   "a": "Require a baseline, expected benefit, full cost and a non-AI alternative before funding any initiative."
+   "a": "Give every live system a business owner who reports realized benefit against the starting baseline and full cost."
   },
   {
-   "id": "v2",
+   "id": "t9",
    "d": 5,
-   "iso": [
-    "9.1"
-   ],
-   "nist": [
-    "MEASURE 1.1",
-    "MEASURE 4.3"
-   ],
+   "iso": [],
+   "nist": [],
    "na": 0,
    "p": 2,
-   "q": "How is AI performance measured and reported?",
+   "src": "ITGT",
+   "q": "How long does it take to approve an AI initiative?",
    "o": [
-    "It is not measured.",
-    "Success stories are shared, without data.",
-    "Selected projects have metrics; there is no overall view.",
-    "Business value, risk and control metrics are reported to top management on a regular schedule."
+    "Nobody can say; there is no defined path.",
+    "It depends on who is asking.",
+    "The path is defined, but the time is not measured.",
+    "Approval time is set by risk class and measured, with a fast lane for low risk."
    ],
-   "a": "Build a one-page dashboard of value, risk and control metrics and take it to top management every quarter."
+   "a": "Set approval times by risk class, open a fast lane for low-risk uses and measure how long decisions take."
+  },
+  {
+   "id": "t10",
+   "d": 5,
+   "iso": [],
+   "nist": [],
+   "na": 0,
+   "p": 3,
+   "src": "ITGT",
+   "q": "What do you do with AI initiatives that do not deliver?",
+   "o": [
+    "They continue; nobody checks.",
+    "They are discussed, but rarely stopped.",
+    "Stop criteria exist, but are not applied consistently.",
+    "The portfolio is reviewed regularly; weak initiatives stop and their budget moves to stronger ones."
+   ],
+   "a": "Review the AI portfolio every quarter and move the budget of initiatives that miss their criteria to stronger ones."
   },
   {
    "id": "v3",
    "d": 5,
    "iso": [
     "9.2",
-    "9.3"
+    "9.3",
+    "10.1"
    ],
    "nist": [
     "GOVERN 1.5",
@@ -599,6 +594,7 @@
    ],
    "na": 0,
    "p": 3,
+   "src": "ISO",
    "q": "Is your AI governance independently checked?",
    "o": [
     "No checks are made.",
@@ -607,28 +603,6 @@
     "Internal audit covers AI on a plan, and top management reviews the results."
    ],
    "a": "Add AI to the internal audit plan and schedule a yearly management review of the results."
-  },
-  {
-   "id": "v4",
-   "d": 5,
-   "iso": [
-    "7.1",
-    "10.1"
-   ],
-   "nist": [
-    "MANAGE 2.2",
-    "MANAGE 4.2"
-   ],
-   "na": 0,
-   "p": 3,
-   "q": "How do you improve and fund AI governance?",
-   "o": [
-    "There is no dedicated budget or improvement work.",
-    "Improvements depend on individual effort.",
-    "A plan exists, but resources are not secured.",
-    "Budget, people and tools are assigned, and improvement actions are tracked to completion."
-   ],
-   "a": "Secure a budget and a named team for AI governance, and track improvement actions in one list."
   }
  ]
 }

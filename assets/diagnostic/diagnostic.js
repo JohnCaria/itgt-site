@@ -2,7 +2,7 @@
 (function () {
   var root = document.getElementById('dg'); if (!root) return;
   var lang = root.getAttribute('data-lang') === 'tr' ? 'tr' : 'en', V = root.getAttribute('data-v') || '1';
-  var KEY = 'itgt-aigmm4', D, U, Q, st = { stage: 'intro', i: 0, a: {}, role: '', sum: {} };
+  var KEY = 'itgt-aigmm5', D, U, Q, st = { stage: 'intro', i: 0, a: {}, role: '', sum: {} };
   try { var sv = JSON.parse(sessionStorage.getItem(KEY)); if (sv && sv.a) st = sv; } catch (e) {}
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -82,7 +82,7 @@
   function bars(rows) {
     return rows.map(function (r) { return '<div class="dg-b"><span>' + r[0] + '</span><b>' + (r[1] === null ? U.naS : r[1]) + '</b><div aria-hidden="true"><i style="width:' + (r[1] || 0) + '%"></i></div></div>'; }).join('');
   }
-  function refs(q) { return '<div class="dg-refs"><span>ISO/IEC 42001: ' + q.iso.join(', ') + '</span><span>NIST: ' + q.nist.join(', ') + '</span></div>'; }
+  function refs(q) { return q.src === 'ITGT' ? '<div class="dg-refs"><span>' + U.itgt + '</span></div>' : '<div class="dg-refs"><span>ISO/IEC 42001: ' + q.iso.join(', ') + '</span><span>NIST: ' + q.nist.join(', ') + '</span></div>'; }
 
   function result() {
     var r = score(), same = r.dm.every(function (m) { return m === r.dm[0]; });
