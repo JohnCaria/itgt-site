@@ -1,5 +1,5 @@
 <?php
-/* ITGT contact form handler: mails the request to info@ and keeps a server-side copy. */
+/* ITGT contact form handler: mails the request to the owner and keeps a server-side copy. */
 declare(strict_types=1);
 mb_internal_encoding('UTF-8');
 date_default_timezone_set('Europe/Istanbul');
