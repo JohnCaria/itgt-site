@@ -28,13 +28,15 @@
     var n = Q.filter(answered).length, W = st.who || {};
     root.innerHTML = '<div class="dg-card dg-intro"><div><div class="lab">' + U.kicker + '</div><h2 class="d2" tabindex="-1" data-focus>' + U.title + '</h2><p class="lead">' + U.intro + '</p><p class="dg-note">' + U.privacy + '</p></div>' +
       '<div class="dg-side"><ul class="dg-facts">' + U.facts.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
-      '<form id="dg-who" novalidate><label class="fld">' + U.fName + '<input name="name" autocomplete="name" maxlength="120" required value="' + esc(W.name || '') + '"></label><label class="fld">' + U.fOrg + '<input name="org" autocomplete="organization" maxlength="160" required value="' + esc(W.org || '') + '"></label><label class="fld">' + U.fMail + '<input name="email" type="email" autocomplete="email" maxlength="160" required value="' + esc(W.email || '') + '"></label><input class="dg-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="fld">' + U.role + '<select id="dg-role"><option value=""></option>' + U.roles.map(function (r, k) { return '<option value="' + k + '"' + (st.role === String(k) ? ' selected' : '') + '>' + r + '</option>'; }).join('') + '</select></label>' +
+      '<form id="dg-who" novalidate><label class="fld">' + U.fName + ' *<input name="name" autocomplete="name" maxlength="120" required value="' + esc(W.name || '') + '"></label><label class="fld">' + U.fOrg + ' *<input name="org" autocomplete="organization" maxlength="160" required value="' + esc(W.org || '') + '"></label><label class="fld">' + U.fMail + ' *<input name="email" type="email" autocomplete="email" maxlength="160" required value="' + esc(W.email || '') + '"></label><input class="dg-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="fld">' + U.role + '<select id="dg-role"><option value=""></option>' + U.roles.map(function (r, k) { return '<option value="' + k + '"' + (st.role === String(k) ? ' selected' : '') + '>' + r + '</option>'; }).join('') + '</select></label>' +
       '<label class="consent"><input name="ok" type="checkbox"' + (W.ok ? ' checked' : '') + '><span>' + U.fOk + '</span></label><button type="submit" class="pill solid" id="dg-go">' + (n ? U.resume : U.start) + ARROW + '</button><p class="form-msg" role="status"></p></form></div></div>';
     root.querySelector('#dg-role').addEventListener('change', function (e) { st.role = e.target.value; save(); });
     var wf = root.querySelector('#dg-who');
     wf.addEventListener('submit', function (e) {
       e.preventDefault();
       var f = wf.elements, w = { name: f.name.value.trim(), org: f.org.value.trim(), email: f.email.value.trim(), ok: f.ok.checked, website: f.website.value };
+      var good = { name: !!w.name, org: !!w.org, email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(w.email) };
+      ['name', 'org', 'email'].forEach(function (k) { f[k].setAttribute('aria-invalid', String(!good[k])); });
       if (!w.name || !w.org || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(w.email)) { var m = wf.querySelector('.form-msg'); m.className = 'form-msg err'; m.textContent = U.fNeed; (!w.name ? f.name : !w.org ? f.org : f.email).focus(); return; }
       st.who = w; go('quiz');
     });
