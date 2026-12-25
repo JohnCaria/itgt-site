@@ -37,8 +37,7 @@ $avg = array_sum($m) / 6;
 $lv = (int)min(floor($avg + 1e-9), floor(min($m) + 1e-9) + 1);
 $dims = implode('; ', array_map(static fn($k) => $D['domains'][$k] . ' ' . (int)round($m[$k] * 25) . '/100', array_keys($m)));
 usort($items, static fn($a, $b) => $a[0] <=> $b[0]);
-$weak = implode("\n", array_column(array_slice($items, 0, 6), 1));
-$strong = implode("\n", array_column(array_slice(array_reverse($items), 0, 4), 1));
+$weak = implode("\n", array_column($items, 1));
 $role = $D['ui']['roles'][(int)($in['role'] ?? -1)] ?? '-';
 if (!is_numeric($in['role'] ?? null)) $role = '-';
 
@@ -53,25 +52,23 @@ $hits[] = $now; @file_put_contents($rl, implode("\n", $hits), LOCK_EX);
 $score = (int)round($avg * 25); $lvn = $lv + 1; $name = $D['levels'][$lv];
 $prompt = $lang === 'tr'
 ? "Sen ITGT Consultancy'nin kıdemli yapay zeka yönetişimi danışmanısın. AI-GMM öz değerlendirme sonucuna dayanarak Türkçe, kısa bir yönetici özeti yaz.
+Puanı ve seviyeyi tekrar etme, ekranda zaten görünüyor.
 Yanıtlayanın rolü: $role
 Genel: Seviye $lvn/5 ($name), $score/100
 Alanlar: $dims
-En zayıf yanıtlar:
+Tüm yanıtlar, zayıftan güçlüye (1/5 yok, 2/5 gayriresmî, 3/5 tanımlı ama tutarsız, 4/5 işliyor, 5/5 sürekli iyileşiyor):
 $weak
-En güçlü yanıtlar:
-$strong
 Kurallar: Yalnızca bu verilere dayan; sektör ortalaması, istatistik veya bilgi uydurma. Abartma: yalnızca 1/5 olan yanıt için yok de, 2/5 ve 3/5 olanlar için kısmen var veya zayıf de; bir alanın tamamı için hiçbir şey yok deme. Bir yanıt 3/5 altındaysa onu güçlü yan diye yazma; güçlü yan yoksa listeyi boş bırak. Sade ve net yaz, Türkçe karakterleri ve imlayı eksiksiz kullan, tire işaretini noktalama olarak kullanma. Okura siz diye hitap et.
-YALNIZCA şu JSON'u döndür: {\"ozet\":\"en fazla 2 cümle: tablo ne diyor, en kritik açık ne\",\"guclu\":[\"en fazla 2 madde\"],\"acik\":[\"3 madde\"]}"
+YALNIZCA şu JSON'u döndür: {\"ozet\":\"en fazla 2 cümle. İlk cümle: neyin işlediği ve neyin geride kaldığı. İkinci cümle: en kritik tek açık, belirli bir yanıta dayanarak; alan adı vererek genelleme yapma\",\"guclu\":[\"en fazla 2 madde\"],\"acik\":[\"3 madde\"]}"
 : "You are a senior AI governance advisor at ITGT Consultancy. Write a short executive summary in English from this AI-GMM self-assessment.
+Do not repeat the score or level; they are already on screen.
 Respondent's role: $role
 Overall: Level $lvn of 5 ($name), $score/100
 Domains: $dims
-Weakest answers:
+All answers, weakest first (1/5 absent, 2/5 informal, 3/5 defined but uneven, 4/5 working, 5/5 continuously improving):
 $weak
-Strongest answers:
-$strong
 Rules: use only this data; never invent sector averages, statistics or facts. Do not overstate: say something is absent only for a 1/5 answer, and call 2/5 and 3/5 answers partial or weak; never say a whole domain has nothing. Do not call an answer below 3/5 a strength; leave that list empty if there is none. Plain, direct language. Do not use dashes as punctuation. Address the reader as you.
-Return ONLY this JSON. Write every value in English, even if a later note is in another language: {\"ozet\":\"2 sentences at most: what the picture says and the most critical gap\",\"guclu\":[\"2 items at most\"],\"acik\":[\"3 items\"]}";
+Return ONLY this JSON. Write every value in English, even if a later note is in another language: {\"ozet\":\"2 sentences at most. First: what works and what lags. Second: the single most critical gap, tied to one specific answer; do not generalize about a whole domain\",\"guclu\":[\"2 items at most\"],\"acik\":[\"3 items\"]}";
 
 $payload = json_encode(['prompt' => $prompt, 'lang' => $lang], JSON_UNESCAPED_UNICODE);
 $url = getenv('ITGT_BRIEF_URL') ?: BRIEF_URL;
