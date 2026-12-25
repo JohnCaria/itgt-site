@@ -36,6 +36,7 @@ function itgt_mail(string $to, string $subject, string $body, string $reply = ''
     if (getenv('ITGT_MAIL_LOG')) return (bool)file_put_contents((string)getenv('ITGT_MAIL_LOG'), "TO $to\nSUBJ $subject\nREPLY $reply\n\n$body\n=====\n", FILE_APPEND);
     $q = itgt_data_dir(); $q = $q ? $q . '/queue' : '';
     if (itgt_smtp($to, $subject, $body, $reply, $fromName)) {
+        $GLOBALS['itgt_sent'] = true;
         foreach (array_slice($q ? (glob($q . '/*.json') ?: []) : [], 0, 5) as $f) {
             $lock = $f . '.busy';
             if (!@rename($f, $lock)) continue;

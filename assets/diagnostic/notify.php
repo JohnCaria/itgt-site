@@ -63,4 +63,4 @@ foreach ($m as $k => $x) $b .= $D['domains'][$k] . ': ' . (int)round($x * 100 / 
 $b .= "\nEN ZAYIF BEŞ YANIT\n" . implode("\n", array_map(static fn($x) => $x[2], array_slice($items, 0, 5))) . "\n\nTÜM YANITLAR\n" . implode("\n", $all) . "\n";
 
 require __DIR__ . '/../lib/mail.php';
-itgt_mail('cantekinertekin' . '@' . DOMAIN, $subject, $b, $c['email'], 'ITGT Olgunluk Testi') ? out(200, ['ok' => true]) : out(502, ['error' => 'send']);
+itgt_mail('cantekinertekin' . '@' . DOMAIN, $subject, $b, $c['email'], 'ITGT Olgunluk Testi') ? out(200, ['ok' => true, 'sent' => !empty($GLOBALS['itgt_sent'])]) : out(502, ['error' => 'send']);
