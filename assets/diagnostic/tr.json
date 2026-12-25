@@ -93,7 +93,8 @@
    "İşlediğini kanıtlayın"
   ],
   "now": "Bugün",
-  "allgood": "Seviye 5'in altında kalan soru yok. Sıradaki adım bağımsız doğrulama.",
+  "allgood": "Sorulan tüm kontroller işliyor. Sıradaki adım bağımsız doğrulama.",
+  "top": "Seviye 5 bağımsız kanıt gerektirir, bu nedenle öz değerlendirme Seviye 4'te durur.",
   "std": "Standart görünümü",
   "stdP": "Yanıtlarınızın iki çerçeveye göre gösterge niteliğinde okuması. Denetim veya uygunluk beyanı değildir.",
   "iso": "ISO/IEC 42001:2023",
@@ -119,11 +120,9 @@
    "p": 1,
    "q": "Yapay zekanın nasıl geliştirileceğini, satın alınacağını ve kullanılacağını belirleyen bir politikanız var mı?",
    "o": [
-    "Politika yok; her ekip kendi kuralını koyuyor.",
-    "İhtiyaç biliniyor; taslak veya gayriresmî bir yönlendirme dolaşıyor.",
+    "Yazılı politika yok; ekipler kendi kurallarıyla veya gayriresmî yönlendirmeyle ilerliyor.",
     "Onaylı bir politika var ancak birçok ekip uygulamıyor.",
-    "Politika kurum genelinde uygulanıyor, istisnalar kayıt altına alınıp onaylanıyor.",
-    "Politika belirli bir takvimle gözden geçiriliyor, denetim bulguları ve olaylarla güncelleniyor."
+    "Politika kurum genelinde uygulanıyor, istisnalar kayıt altına alınıp onaylanıyor."
    ],
    "a": "Üst yönetim onaylı, sahibi belli ve istisna süreci olan iki sayfalık bir yapay zeka politikası yayımlayın."
   },
@@ -142,11 +141,9 @@
    "p": 3,
    "q": "Yapay zeka hedefleriniz iş stratejinize nasıl bağlanıyor?",
    "o": [
-    "Yapay zeka hedefi yok; projeler kişisel girişimle başlıyor.",
-    "Hedefler konuşuluyor ancak yazılı değil.",
+    "Yazılı yapay zeka hedefi yok; projeler kişisel girişimle başlıyor.",
     "Yazılı hedefler var, ölçütü ve sahibi yok.",
-    "Her hedefin ölçütü, sahibi ve tarihi var, ilerleme izleniyor.",
-    "Hedefler strateji döngüsüyle birlikte yenileniyor, zayıf girişimler durduruluyor."
+    "Her hedefin ölçütü, sahibi ve tarihi var, ilerleme izleniyor."
    ],
    "a": "Ölçütü, sahibi ve tarihi belli üç ila beş yapay zeka hedefi koyun, her birini bir stratejik önceliğe bağlayın."
   },
@@ -166,11 +163,9 @@
    "p": 1,
    "q": "Yapay zeka kararlarının hesabını kim veriyor?",
    "o": [
-    "Bir sistemi kimin onayladığı ve sonucundan kimin sorumlu olduğu belirsiz.",
-    "Sorumluluk fiilen BT'de, resmî bir yetki tanımı yok.",
+    "Sorumluluk belirsiz veya kendiliğinden BT'ye kalmış.",
     "Roller kâğıt üzerinde tanımlı ancak kararlar çoğu zaman bunların dışından geçiyor.",
-    "Her sistem için onay yetkisi ve sorumluluk atanmış, üst yönetime düzenli rapor veriliyor.",
-    "Risk kararlarının sahibi yönetim kurulu veya icra komitesi, roller portföy değiştikçe güncelleniyor."
+    "Her sistem için onay yetkisi ve sorumluluk atanmış, üst yönetime düzenli rapor veriliyor."
    ],
    "a": "Yapay zekadan sorumlu tek bir üst düzey yönetici atayın; kimin onayladığını, kime danışıldığını ve kimin durdurabileceğini ilan edin."
   },
@@ -188,11 +183,9 @@
    "p": 1,
    "q": "Kurumda hangi yapay zeka sistemlerinin kullanıldığını biliyor musunuz?",
    "o": [
-    "Hayır, bir liste yok.",
-    "Bazı ekiplerde güncel olmayan, kısmi listeler var.",
+    "Merkezi bir liste yok; en fazla bazı ekipler kendi listesini tutuyor.",
     "Merkezi envanter var ancak satın alınan yazılımların içindeki yapay zekayı ve çalışanların kendi edindiği araçları kapsamıyor.",
-    "Envanter geliştirilen, satın alınan ve gömülü yapay zekayı kapsıyor; her birinin sahibi, amacı ve risk sınıfı belli.",
-    "Envanter satın alma ve değişiklik süreçleriyle kendiliğinden güncelleniyor, inceleme önceliklerini belirliyor."
+    "Envanter geliştirilen, satın alınan ve gömülü yapay zekayı kapsıyor; her birinin sahibi, amacı ve risk sınıfı belli."
    ],
    "a": "Geliştirilen, satın alınan ve gömülü yapay zekayı tek envanterde toplayın; sahibini, amacını ve risk sınıfını yazın."
   },
@@ -211,11 +204,9 @@
    "p": 1,
    "q": "Yapay zeka sistemlerinin risklerini nasıl değerlendiriyorsunuz?",
    "o": [
-    "Yapay zeka riskleri değerlendirilmiyor.",
-    "Riskler vaka bazında, çoğunlukla bilgi güvenliği konusu olarak konuşuluyor.",
+    "Yapay zeka riskleri değerlendirilmiyor veya yalnızca vaka bazında konuşuluyor.",
     "Yöntem ve risk kriterleri tanımlı ancak sistemlerin yalnızca bir kısmı değerlendiriliyor.",
-    "Her sistem devreye alınmadan önce ve önemli değişikliklerden sonra değerlendiriliyor, aksiyonlar takip ediliyor.",
-    "Sonuçlar risk iştahını, yatırım kararlarını ve kontrol setini şekillendiriyor."
+    "Her sistem devreye alınmadan önce ve önemli değişikliklerden sonra değerlendiriliyor, aksiyonlar takip ediliyor."
    ],
    "a": "Yapay zeka risk kriterlerini ve kabul eşiklerini tanımlayın, işe en kritik beş sistemden başlayın."
   },
@@ -234,11 +225,9 @@
    "p": 2,
    "q": "Yapay zeka sistemlerinizin insanlar ve toplum üzerindeki etkisini değerlendiriyor musunuz?",
    "o": [
-    "Bu konu hiç ele alınmadı.",
-    "Endişeler konuşuluyor, resmî bir değerlendirme yok.",
+    "İnsanlar üzerindeki etki için resmî bir değerlendirme yok.",
     "Etki değerlendirme şablonu var, bazı projelerde kullanılıyor.",
-    "İlgili her sistemde etkilenen gruplar ve öngörülebilir kötüye kullanım dahil etki değerlendirilip belgeleniyor.",
-    "Sonuçlar tasarım ve devreye alma kararlarını değiştiriyor, değerlendirme sistem ömrü boyunca tekrarlanıyor."
+    "İlgili her sistemde etkilenen gruplar ve öngörülebilir kötüye kullanım dahil etki değerlendirilip belgeleniyor."
    ],
    "a": "Müşteriyi, çalışanı veya vatandaşı etkileyen her sistem için belgeli bir etki değerlendirmesi yapın."
   },
@@ -257,11 +246,9 @@
    "p": 1,
    "q": "EU AI Act, KVKK ve GDPR gibi düzenlemelere ne kadar hazırsınız?",
    "o": [
-    "Hangi kuralların bizi bağladığına bakmadık.",
-    "Gelişmeleri izliyoruz ancak etki analizi yapmadık.",
+    "Gelişmeleri izliyor olabiliriz ancak bizi neyin bağladığını analiz etmedik.",
     "Rolümüzü ve başlıca sistemlerin risk sınıfını biliyoruz, boşluklar listelendi.",
-    "Uyum planı yürüyor; her yükümlülüğün sahibi, tarihi ve kanıtı var.",
-    "Yükümlülükler süreçlere yerleşti, mevzuat değişiklikleri takvimli olarak izlenip uygulanıyor."
+    "Uyum planı yürüyor; her yükümlülüğün sahibi, tarihi ve kanıtı var."
    ],
    "a": "Kurumunuzun rolünü ve her sistemin risk sınıfını belirleyin, boşlukları tarihli bir uyum planına çevirin."
   },
@@ -281,11 +268,9 @@
    "p": 2,
    "q": "Tedarikçi ve iş ortaklarından gelen yapay zekayı nasıl yönetiyorsunuz?",
    "o": [
-    "Tedarikçi yapay zekası ayrıca incelenmiyor.",
-    "Standart sözleşmelere ve tedarikçi beyanına güveniyoruz.",
+    "Tedarikçi yapay zekası ayrıca incelenmiyor, standart sözleşmelere güveniyoruz.",
     "Tedarikçi seçiminde yapay zeka soruları var ancak her yerde uygulanmıyor.",
-    "Sorumluluklar, dokümantasyon ve olay bildirimi sözleşmede tanımlı, kritik tedarikçiler izleniyor.",
-    "Tedarikçi performansı ve riski düzenli gözden geçiriliyor, kritik hizmetler için yedek plan var."
+    "Sorumluluklar, dokümantasyon ve olay bildirimi sözleşmede tanımlı, kritik tedarikçiler izleniyor."
    ],
    "a": "Sözleşmelere sorumluluk, dokümantasyon, olay bildirimi ve veri kullanımını kapsayan yapay zeka maddeleri ekleyin."
   },
@@ -304,11 +289,9 @@
    "p": 2,
    "q": "Modellerinizin arkasındaki verinin nereden geldiğini biliyor musunuz?",
    "o": [
-    "Kaynaklar kayıt altında değil.",
-    "Model ekibi kaynakları biliyor ancak belge yok.",
+    "Veri kaynakları belgeli değil.",
     "Bazı modeller için kaynak ve kullanım hakları belgeli.",
-    "Her model için köken, haklar ve değişiklikler kayıtlı ve izlenebilir.",
-    "İzlenebilirlik otomatik, sorunlu bir kaynak hızla ayrıştırılabiliyor."
+    "Her model için köken, haklar ve değişiklikler kayıtlı ve izlenebilir."
    ],
    "a": "Her kritik modelin verisi için kökeni, kullanım haklarını ve değişiklik geçmişini belgeleyin."
   },
@@ -326,11 +309,9 @@
    "p": 2,
    "q": "Eğitim ve test verisinin amaca uygunluğunu nasıl güvence altına alıyorsunuz?",
    "o": [
-    "Veri kalitesi modeli geliştiren kişiye bırakılmış.",
-    "Temel kontroller yapılıyor, yazılı kriter yok.",
+    "Yazılı kriter yok; kalite modeli geliştiren kişiye bağlı.",
     "Kalite kriterleri var ancak temsiliyet ve yanlılık düzenli test edilmiyor.",
-    "Kalite, temsiliyet ve yanlılık kullanımdan önce kriterlere göre test ediliyor.",
-    "Veri kalitesi canlıda izleniyor, bulgular yeniden eğitim kararlarını besliyor."
+    "Kalite, temsiliyet ve yanlılık kullanımdan önce kriterlere göre test ediliyor."
    ],
    "a": "Kalite, temsiliyet ve yanlılık için kabul kriteri yazın, verisi bu kriteri geçmeyen modeli durdurun."
   },
@@ -347,11 +328,9 @@
    "p": 1,
    "q": "Yapay zeka sistemlerinde kişisel ve gizli veriyi nasıl koruyorsunuz?",
    "o": [
-    "Yapay zekaya özgü bir önlem yok.",
-    "Genel veri koruma kuralları geçerli, yapay zeka senaryoları kapsanmıyor.",
+    "Genel veri koruma kuralları dışında yapay zekaya özgü bir önlem yok.",
     "Yapay zeka projeleri için gizlilik incelemesi tanımlı ancak bazen atlanıyor.",
-    "Her sistem gizlilik ve güvenlik incelemesinden geçiyor, erişim ve saklama süresi kontrol ediliyor.",
-    "Gizlilik tasarımın parçası, kontroller yeni tehditlere karşı düzenli test ediliyor."
+    "Her sistem gizlilik ve güvenlik incelemesinden geçiyor, erişim ve saklama süresi kontrol ediliyor."
    ],
    "a": "Gizlilik ve güvenlik incelemesini her yapay zeka projesinde, veri kullanılmadan önceki zorunlu adım yapın."
   },
@@ -369,11 +348,9 @@
    "p": 1,
    "q": "Çalışanların üretken yapay zeka araçlarını kullanımında hangi kontroller var?",
    "o": [
-    "Kullanım serbest, kimse izlemiyor.",
-    "Çalışanlar uyarıldı ancak net bir kural yok.",
+    "Kullanım serbest, en fazla çalışanlar uyarıldı.",
     "Onaylı araç listesi ve kullanım kuralı var, uyum kontrol edilmiyor.",
-    "Onaylı araçlar, veri paylaşım sınırları ve teknik kontroller birlikte işliyor, kullanım izleniyor.",
-    "Kullanım verisi ve olaylar kuralları, araçları ve eğitimi güncellemek için kullanılıyor."
+    "Onaylı araçlar, veri paylaşım sınırları ve teknik kontroller birlikte işliyor, kullanım izleniyor."
    ],
    "a": "Onaylı araç listesini ve hangi verinin asla girilemeyeceğini anlatan tek sayfalık kuralı yayımlayın, teknik kontrolle destekleyin."
   },
@@ -392,11 +369,9 @@
    "p": 3,
    "q": "Yapay zeka sistemlerinin gereksinimleri ve tasarımı nasıl belirleniyor?",
    "o": [
-    "Geliştirme yazılı gereksinim olmadan başlıyor.",
-    "Gereksinimler sözlü veya dağınık notlarla kararlaştırılıyor.",
+    "Çalışma yazılı gereksinim olmadan başlıyor.",
     "Tasarım süreci tanımlı ancak dokümantasyon ekipten ekibe değişiyor.",
-    "Her sistemin amacı, sınırları, gereksinimleri ve tasarım tercihleri belgeli.",
-    "Canlı sistemlerden çıkan dersler tasarım standartlarını güncelliyor."
+    "Her sistemin amacı, sınırları, gereksinimleri ve tasarım tercihleri belgeli."
    ],
    "a": "Her sistem için amacı, sınırları, gereksinimleri ve temel tasarım tercihlerini içeren tek bir tasarım kaydı başlatın."
   },
@@ -415,11 +390,9 @@
    "p": 2,
    "q": "Bir yapay zeka sistemi canlıya alınmadan önce neleri geçmek zorunda?",
    "o": [
-    "Bir onay adımı yok.",
-    "Teknik test yapılıyor, iş ve risk onayı gayriresmî.",
+    "Canlıya almadan önce resmî bir onay adımı yok.",
     "Yayın kriterleri var ancak adalet, güvenlik ve açıklanabilirlik her zaman test edilmiyor.",
-    "Belgeli kriterleri karşılamayan ve resmî onay almayan hiçbir sistem canlıya çıkmıyor.",
-    "Kriterler canlı sistem sonuçlarıyla sıkılaştırılıyor, yüksek riskli sistemler bağımsız incelemeden geçiyor."
+    "Belgeli kriterleri karşılamayan ve resmî onay almayan hiçbir sistem canlıya çıkmıyor."
    ],
    "a": "Performans, adalet ve güvenlik için yazılı kriterleri ve onaylayanı belli bir yayın kapısı kurun."
   },
@@ -439,11 +412,9 @@
    "p": 2,
    "q": "Canlıdaki yapay zeka sistemlerini nasıl izliyorsunuz?",
    "o": [
-    "Devreye alındıktan sonra izleme yok.",
-    "Biri sorun bildirdiğinde bakıyoruz.",
+    "İzleme yok; biri sorun bildirdiğinde bakıyoruz.",
     "Kritik sistemler izleniyor, tanımlı eşik yok.",
-    "Tüm sistemlerde eşik, alarm ve olay kaydı var, sapmalar araştırılıyor.",
-    "İzleme sapmayı erken yakalıyor, yeniden eğitimi veya kısıtlamayı tetikliyor."
+    "Tüm sistemlerde eşik, alarm ve olay kaydı var, sapmalar araştırılıyor."
    ],
    "a": "Canlıdaki her sistem için eşik, alarm ve olay kaydı tanımlayın, eşik aşıldığında kimin harekete geçeceğini belirleyin."
   },
@@ -462,11 +433,9 @@
    "p": 2,
    "q": "Bir yapay zeka sistemi hata yaptığında veya emekliye ayrılacağında ne oluyor?",
    "o": [
-    "Bir plan yok.",
-    "Ekip o anda çözüm üretiyor.",
+    "Plan yok; ekip o anda çözüm üretiyor.",
     "Olay ve kapatma adımları yazılı ancak test edilmedi.",
-    "Olaylar kaydediliyor, kullanıcılar bilgilendiriliyor, kök neden düzeltiliyor; sistem geri alınabiliyor.",
-    "Tatbikatlar ve geçmiş olaylar süreci iyileştiriyor, emeklilik baştan planlanıyor."
+    "Olaylar kaydediliyor, kullanıcılar bilgilendiriliyor, kök neden düzeltiliyor; sistem geri alınabiliyor."
    ],
    "a": "Geri alma ve kullanıcı bilgilendirmesini içeren bir olay ve kapatma prosedürü yazın, tatbikatını yapın."
   },
@@ -484,11 +453,9 @@
    "p": 1,
    "q": "Yapay zeka destekli bir kararda insan ne zaman devreye giriyor?",
    "o": [
-    "Tanımlı değil, çıktılar olduğu gibi kullanılıyor.",
-    "Şüphe duyan kişi çıktıyı kontrol ediyor.",
+    "Tanımlı değil; yalnızca şüphe duyan kişi çıktıyı kontrol ediyor.",
     "Bazı sistemlerde kontrol noktası var ancak kararı değiştirme yetkisi belirsiz.",
-    "İlgili her sistemde kontrol noktası ve kararı değiştirme veya sistemi durdurma yetkisi olan kişiler belli.",
-    "Müdahale kayıtları analiz ediliyor, otomasyon düzeyi buna göre ayarlanıyor."
+    "İlgili her sistemde kontrol noktası ve kararı değiştirme veya sistemi durdurma yetkisi olan kişiler belli."
    ],
    "a": "İnsanları etkileyen her sistem için kontrol noktasını ve kararı değiştirebilecek veya sistemi durdurabilecek kişiyi belirleyin."
   },
@@ -508,11 +475,9 @@
    "p": 2,
    "q": "Çalışanlar yapay zekayı kullanacak ve denetleyecek yetkinliğe sahip mi?",
    "o": [
-    "Eğitim yok.",
-    "Zaman zaman genel farkındalık oturumları yapılıyor.",
+    "Yapılandırılmış eğitim yok, ara sıra farkındalık oturumu yapılıyor.",
     "Bazı roller için eğitim var, gereken yetkinlikler tanımlı değil.",
-    "Yetkinlikler rol bazında tanımlı, eğitim zorunlu ve etkisi ölçülüyor.",
-    "Yetkinlik planı yeni sistemlerle güncelleniyor, uzmanlar içeride yetiştiriliyor."
+    "Yetkinlikler rol bazında tanımlı, eğitim zorunlu ve etkisi ölçülüyor."
    ],
    "a": "Her rolün ihtiyaç duyduğu yetkinliği tanımlayın, karar sahiplerinden başlayarak zorunlu eğitimi açın."
   },
@@ -531,11 +496,9 @@
    "p": 2,
    "q": "Çalışanlar ve etkilenen kişiler bir yapay zeka sistemiyle ilgili endişelerini bildirebiliyor mu?",
    "o": [
-    "Bir kanal yok.",
-    "Endişeler genel destek hattına veya yöneticiye gidiyor.",
+    "Bu konuya ayrılmış bir kanal yok.",
     "Kanal tanımlı ancak bilen veya güvenen az.",
-    "Çalışanlar ve dış taraflar güvenle bildirim yapabiliyor, her bildirim belirli sürede sonuçlanıyor.",
-    "Bildirimler analiz ediliyor, sistemlerde ve politikada görünür değişikliğe yol açıyor."
+    "Çalışanlar ve dış taraflar güvenle bildirim yapabiliyor, her bildirim belirli sürede sonuçlanıyor."
    ],
    "a": "Çalışanlara ve dış taraflara açık, bildirimde bulunanı koruyan ve yanıt süresi belli bir kanal açın."
   },
@@ -555,11 +518,9 @@
    "p": 3,
    "q": "İnsanlar yapay zekayla karşı karşıya olduklarını ve sistemin sınırlarını biliyor mu?",
    "o": [
-    "Bilgi verilmiyor.",
-    "Bazı ekipler kendi takdiriyle belirtiyor.",
+    "Kural yok; insanlara çoğunlukla bilgi verilmiyor.",
     "Bilgilendirme kuralı var, uygulama değişiyor.",
-    "Kullanıcılar yapay zekanın devrede olduğunu, amacını, sınırlarını ve bir insana nasıl ulaşacağını biliyor.",
-    "Açıklamalar kullanıcılarla test edilip geliştiriliyor."
+    "Kullanıcılar yapay zekanın devrede olduğunu, amacını, sınırlarını ve bir insana nasıl ulaşacağını biliyor."
    ],
    "a": "Yapay zekanın nerede devrede olduğunu, sınırlarını ve bir insana nasıl ulaşılacağını tek bir standart metinle duyurun."
   },
@@ -577,11 +538,9 @@
    "p": 2,
    "q": "Bir yapay zeka girişiminin yatırıma değip değmediğine nasıl karar veriyorsunuz?",
    "o": [
-    "İş gerekçesi hazırlanmıyor.",
-    "Beklenen fayda genel ifadelerle anlatılıyor.",
+    "İş gerekçesi yok; fayda genel ifadelerle anlatılıyor.",
     "Büyük projelerde iş gerekçesi var, başlangıç ölçümü yok.",
-    "Her girişim başlangıç ölçümü, beklenen fayda, toplam maliyet ve yapay zeka dışı bir alternatifle başlıyor.",
-    "Gerçekleşen fayda gerekçeyle karşılaştırılıyor, sonraki yatırımı yönlendiriyor."
+    "Her girişim başlangıç ölçümü, beklenen fayda, toplam maliyet ve yapay zeka dışı bir alternatifle başlıyor."
    ],
    "a": "Bütçe onayından önce başlangıç ölçümü, beklenen fayda, toplam maliyet ve yapay zeka dışı bir alternatif isteyin."
   },
@@ -599,11 +558,9 @@
    "p": 2,
    "q": "Yapay zeka performansı nasıl ölçülüyor ve raporlanıyor?",
    "o": [
-    "Ölçülmüyor.",
-    "Başarı hikâyeleri paylaşılıyor, veri yok.",
+    "Ölçülmüyor; en fazla başarı hikâyeleri paylaşılıyor.",
     "Seçili projelerin metrikleri var, bütünü gösteren bir tablo yok.",
-    "İş değeri, risk ve kontrol metrikleri üst yönetime düzenli raporlanıyor.",
-    "Metrikler sorgulanıp geliştiriliyor, kararlar bu verilere göre değişiyor."
+    "İş değeri, risk ve kontrol metrikleri üst yönetime düzenli raporlanıyor."
    ],
    "a": "Değer, risk ve kontrol metriklerini tek sayfalık bir panoda toplayın, her çeyrek üst yönetime sunun."
   },
@@ -622,11 +579,9 @@
    "p": 3,
    "q": "Yapay zeka yönetişiminiz bağımsız olarak denetleniyor mu?",
    "o": [
-    "Denetim yapılmıyor.",
-    "Yalnızca sorun çıktığında bakılıyor.",
+    "Sorun çıkmadıkça denetim yapılmıyor.",
     "İç denetim konuya değindi ancak bir plan yok.",
-    "İç denetim yapay zekayı planlı olarak kapsıyor, sonuçları üst yönetim gözden geçiriyor.",
-    "Bulgular zamanında kapanıyor, yüksek riskli sistemleri bağımsız uzmanlar test ediyor."
+    "İç denetim yapay zekayı planlı olarak kapsıyor, sonuçları üst yönetim gözden geçiriyor."
    ],
    "a": "Yapay zekayı iç denetim planına alın, sonuçlar için yıllık yönetim gözden geçirmesi takvimleyin."
   },
@@ -645,11 +600,9 @@
    "p": 3,
    "q": "Yapay zeka yönetişimini nasıl geliştiriyor ve kaynaklandırıyorsunuz?",
    "o": [
-    "Ayrılmış bütçe veya iyileştirme çalışması yok.",
-    "İyileştirme kişisel çabaya bağlı.",
+    "Ayrılmış bütçe yok; ilerleme kişisel çabaya bağlı.",
     "Plan var ancak kaynak güvence altında değil.",
-    "Bütçe, ekip ve araçlar ayrılmış, iyileştirme aksiyonları kapanana kadar izleniyor.",
-    "İyileştirme sürekli, yönetişim güvenli kararı ölçülebilir biçimde hızlandırıyor."
+    "Bütçe, ekip ve araçlar ayrılmış, iyileştirme aksiyonları kapanana kadar izleniyor."
    ],
    "a": "Yapay zeka yönetişimi için bütçe ve ekip ayırın, iyileştirme aksiyonlarını tek listede izleyin."
   }

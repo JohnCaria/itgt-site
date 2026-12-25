@@ -2,7 +2,7 @@
 (function () {
   var root = document.getElementById('dg'); if (!root) return;
   var lang = root.getAttribute('data-lang') === 'tr' ? 'tr' : 'en', V = root.getAttribute('data-v') || '1';
-  var KEY = 'itgt-aigmm', D, U, Q, st = { stage: 'intro', i: 0, a: {}, role: '', sum: {} };
+  var KEY = 'itgt-aigmm3', D, U, Q, st = { stage: 'intro', i: 0, a: {}, role: '', sum: {} };
   try { var sv = JSON.parse(sessionStorage.getItem(KEY)); if (sv && sv.a) st = sv; } catch (e) {}
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -10,11 +10,12 @@
   function answered(q) { return Object.prototype.hasOwnProperty.call(st.a, q.id); }
   function mean(list) { return list.length ? list.reduce(function (x, y) { return x + y; }, 0) / list.length : null; }
   function vals(f) { return Q.filter(function (q) { return f(q) && typeof st.a[q.id] === 'number'; }).map(function (q) { return st.a[q.id]; }); }
+  function lvOf(v) { return v === 4 ? 4 : v + 1; }          // options describe levels 1, 3 and 4
   function pct(m) { return m === null ? null : Math.round(m * 25); }
   function lev(m) { return Math.floor(m + 1e-9); }           // 0..4, a level counts only when it is fully reached
   function score() {
     var dm = D.domains.map(function (_, k) { return mean(vals(function (q) { return q.d === k; })); });
-    var m = mean(dm), raw = lev(m), low = Math.min.apply(null, dm), lv = Math.min(raw, lev(low) + 1);
+    var m = mean(dm), raw = lev(m), low = Math.min.apply(null, dm), lv = Math.min(raw, lev(low) + 1); raw = Math.min(raw, 3); lv = Math.min(lv, 3);
     return { dm: dm, m: m, lv: lv, capped: lv < raw, low: low };
   }
   function go(stage) { st.stage = stage; save(); render(true); }
@@ -42,14 +43,14 @@
     }).join('') + '</aside><div class="dg-main"><div class="dg-top"><span class="lab">' + D.domains[q.d] + '</span><span class="dg-count">' + U.q + ' ' + (st.i + 1) + (lang === 'tr' ? '/' : ' ' + U.of + ' ') + Q.length + '</span></div>' +
       '<div class="dg-bar" aria-hidden="true"><i style="width:' + (100 * (st.i + 1) / Q.length) + '%"></i></div>' +
       '<h2 class="dg-q" tabindex="-1" data-focus>' + esc(q.q) + '</h2><div class="dg-opts">' + q.o.map(function (o, k) {
-        return '<button type="button" class="dg-opt' + (has && cur === k ? ' on' : '') + '" aria-pressed="' + (has && cur === k) + '" data-k="' + k + '"><i aria-hidden="true"></i><span>' + esc(o) + '</span></button>';
+        return '<button type="button" class="dg-opt' + (has && cur === k * 2 ? ' on' : '') + '" aria-pressed="' + (has && cur === k * 2) + '" data-k="' + k + '"><i aria-hidden="true"></i><span>' + esc(o) + '</span></button>';
       }).join('') + (q.na ? '<button type="button" class="dg-opt na' + (has && cur === null ? ' on' : '') + '" aria-pressed="' + (has && cur === null) + '" data-k="na"><i aria-hidden="true"></i><span>' + U.na + '</span></button>' : '') +
       '</div><div class="dg-nav">' + '<button type="button" class="tl back" id="dg-prev">' + U.prev + '</button><a class="dg-lang" lang="' + (lang === 'tr' ? 'en' : 'tr') + '" href="' + (lang === 'tr' ? '/ai-maturity-test/' : '/tr/ai-maturity-test/') + '#test">' + U.lang + '</a></div></div></div>';
     on('#dg-prev', function () { if (st.i > 0) { st.i--; go('quiz'); } else go('intro'); });
     var lock = false;
     on('.dg-opt', function (b) {
       if (lock) return; lock = true;
-      var k = b.getAttribute('data-k'), v = k === 'na' ? null : +k;
+      var k = b.getAttribute('data-k'), v = k === 'na' ? null : +k * 2;   // three options score 0, 2, 4
       if (st.a[q.id] !== v) st.sum = {};
       st.a[q.id] = v; save();
       Array.prototype.forEach.call(root.querySelectorAll('.dg-opt'), function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
@@ -94,18 +95,18 @@
     var fn = function (k) { return pct(mean(vals(function (q) { return q.nist.some(function (c) { return c.indexOf(k + ' ') === 0; }); }))); };
     try { sessionStorage.setItem('itgt-score', 'AI-GMM ' + pct(r.m) + '/100, ' + U.level + ' ' + (r.lv + 1) + ' (' + D.levels[r.lv] + ')'); } catch (e) {}
     root.innerHTML = '<div class="dg-res"><div class="dg-hero"><div class="dg-score"><div class="lab">' + U.overall + '</div><h2 tabindex="-1" data-focus><small>' + U.level + ' ' + (r.lv + 1) + '</small>' + D.levels[r.lv] + '</h2><div class="dg-pct"><b>' + pct(r.m) + '</b>/100</div>' +
-      '<div class="dg-steps" aria-hidden="true">' + D.levels.map(function (_, k) { return '<i class="' + (k <= r.lv ? 'f' : '') + '"></i>'; }).join('') + '</div><p>' + D.levelDesc[r.lv] + '</p>' + (r.capped ? '<p class="dg-cap">' + U.cap + '</p>' : '') + '</div>' +
+      '<div class="dg-steps" aria-hidden="true">' + D.levels.map(function (_, k) { return '<i class="' + (k <= r.lv ? 'f' : '') + '"></i>'; }).join('') + '</div><p>' + D.levelDesc[r.lv] + '</p>' + (r.capped ? '<p class="dg-cap">' + U.cap + '</p>' : r.lv === 3 ? '<p class="dg-cap">' + U.top + '</p>' : '') + '</div>' +
       '<div class="dg-panel dg-rad"><h3 class="d3">' + U.radar + '</h3>' + radar(r.dm) + '</div></div>' +
       '<div class="dg-panel"><h3 class="d3">' + U.sum + '</h3><div id="dg-sum" aria-live="polite"><p class="dg-wait">' + U.sumWait + '</p></div></div>' +
       '<div class="dg-panel"><h3 class="d3">' + U.heat + '</h3><p class="p">' + U.heatP + '</p><div class="dg-heat">' + D.domains.map(function (d, k) {
         return '<div class="dg-hr"><div class="dg-hd">' + d + (r.dm[k] === r.low && !same ? ' <em>' + U.prio + '</em>' : '') + '</div><div class="dg-cells">' + Q.filter(function (q) { return q.d === k; }).map(function (q) {
-          var v = st.a[q.id], n = typeof v === 'number', t = q.q + ' ' + (n ? U.level + ' ' + (v + 1) + ': ' + q.o[v] : U.naS);
-          return '<span class="c' + (n ? v : 'x') + '" title="' + esc(t) + '" aria-label="' + esc(t) + '" role="img">' + (n ? v + 1 : '·') + '</span>';
+          var v = st.a[q.id], n = typeof v === 'number', t = q.q + ' ' + (n ? U.level + ' ' + lvOf(v) + ': ' + q.o[v / 2] : U.naS);
+          return '<span class="c' + (n ? v : 'x') + '" title="' + esc(t) + '" aria-label="' + esc(t) + '" role="img">' + (n ? lvOf(v) : '·') + '</span>';
         }).join('') + '</div><b>' + pct(r.dm[k]) + '</b></div>';
       }).join('') + '</div></div>' +
       '<div class="dg-panel"><h3 class="d3">' + U.plan + '</h3>' + (acts.length ? '<p class="p">' + U.planP + '</p><div class="dg-plan">' + ph.map(function (g, k) {
         return g.length ? '<div class="dg-ph"><div class="lab">' + U.ph[k] + '</div><div class="dg-pht">' + U.phT[k] + '</div>' + g.map(function (q) {
-          return '<div class="dg-act"><p class="dg-do">' + esc(q.a) + '</p><p class="dg-nowt"><b>' + U.now + ', ' + U.level.toLowerCase() + ' ' + (st.a[q.id] + 1) + ':</b> ' + esc(q.o[st.a[q.id]]) + '</p>' + refs(q) + '</div>';
+          return '<div class="dg-act"><p class="dg-do">' + esc(q.a) + '</p><p class="dg-nowt"><b>' + U.now + ', ' + U.level.toLowerCase() + ' ' + lvOf(st.a[q.id]) + ':</b> ' + esc(q.o[st.a[q.id] / 2]) + '</p>' + refs(q) + '</div>';
         }).join('') + '</div>' : '';
       }).join('') + '</div>' : '<p class="p">' + U.allgood + '</p>') + '</div>' +
       '<div class="dg-panel"><h3 class="d3">' + U.std + '</h3><p class="p">' + U.stdP + '</p><div class="dg-std"><div><div class="lab">' + U.iso + '</div>' + bars(['4', '5', '6', '7', '8', '9', '10', 'A'].map(function (k) { return [(k === 'A' ? '' : k + '. ') + D.clauses[k], clause(k)]; })) +
