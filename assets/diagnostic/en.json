@@ -120,7 +120,8 @@
    "p": 1,
    "q": "Do you have a policy that governs how AI is developed, bought and used?",
    "o": [
-    "There is no written policy; teams follow their own rules or informal guidance.",
+    "There is no policy; each team sets its own rules.",
+    "The need is recognized; a draft or informal guidance is circulating.",
     "An approved policy exists, but many teams do not apply it.",
     "The policy is applied across the organization, and exceptions are recorded and approved."
    ],
@@ -141,7 +142,8 @@
    "p": 3,
    "q": "How are AI objectives linked to your business strategy?",
    "o": [
-    "There are no written AI objectives; projects start on individual initiative.",
+    "There are no AI objectives; projects start on individual initiative.",
+    "Goals are discussed, but nothing is written down.",
     "Written objectives exist, with no measures or owners attached.",
     "Every objective has a measure, an owner and a deadline, and progress is tracked."
    ],
@@ -163,7 +165,8 @@
    "p": 1,
    "q": "Who is accountable for AI decisions?",
    "o": [
-    "Accountability is unclear or sits with IT by default.",
+    "It is unclear who approves an AI system or answers for its results.",
+    "IT carries the responsibility in practice, without a formal mandate.",
     "Roles are defined on paper, but decisions often bypass them.",
     "Approval rights and accountability are assigned for every system, and top management receives regular reports."
    ],
@@ -183,7 +186,8 @@
    "p": 1,
    "q": "Do you know which AI systems are in use across the organization?",
    "o": [
-    "There is no central list; at most, some teams keep their own.",
+    "No. There is no list.",
+    "Some teams keep partial lists that are out of date.",
     "A central inventory exists, but it misses AI embedded in purchased software and tools staff adopt themselves.",
     "The inventory covers built, bought and embedded AI, with an owner, a purpose and a risk class for each."
    ],
@@ -204,7 +208,8 @@
    "p": 1,
    "q": "How do you assess the risks of AI systems?",
    "o": [
-    "AI risks are not assessed, or are only discussed case by case.",
+    "AI risks are not assessed.",
+    "Risks are discussed case by case, mostly as an IT security matter.",
     "A method and risk criteria are defined, but only some systems are assessed.",
     "Every system is assessed before launch and after major changes, and treatment plans are followed up."
    ],
@@ -225,7 +230,8 @@
    "p": 2,
    "q": "Do you evaluate how your AI systems affect people and society?",
    "o": [
-    "There is no formal assessment of impact on people.",
+    "This has never been considered.",
+    "Concerns come up in discussion, without a formal assessment.",
     "An impact assessment template exists and is used for some projects.",
     "Impact on affected groups is assessed and documented for every relevant system, including foreseeable misuse."
    ],
@@ -246,7 +252,8 @@
    "p": 1,
    "q": "How ready are you for AI regulation such as the EU AI Act, KVKK and GDPR?",
    "o": [
-    "We may follow the news, but we have not analyzed what applies to us.",
+    "We have not looked at which rules apply to us.",
+    "We follow developments, but have not analyzed the impact.",
     "We know our role and the risk class of our main systems; gaps are listed.",
     "A compliance plan is under way with owners, deadlines and evidence for each obligation."
    ],
@@ -268,7 +275,8 @@
    "p": 2,
    "q": "How do you manage AI that comes from suppliers and partners?",
    "o": [
-    "Supplier AI is not reviewed separately; we rely on standard contracts.",
+    "Supplier AI is not reviewed separately.",
+    "We rely on standard contracts and supplier statements.",
     "AI questions are part of supplier selection, but applied unevenly.",
     "Responsibilities, documentation and incident duties are set in contracts, and critical suppliers are monitored."
    ],
@@ -289,7 +297,8 @@
    "p": 2,
    "q": "Do you know where the data behind your AI models comes from?",
    "o": [
-    "Data sources are not documented.",
+    "Sources are not recorded.",
+    "The model team knows the sources, but they are not documented.",
     "Sources and usage rights are documented for some models.",
     "Origin, rights and changes are recorded for every model and can be traced."
    ],
@@ -309,7 +318,8 @@
    "p": 2,
    "q": "How do you ensure that training and test data are fit for purpose?",
    "o": [
-    "There are no written criteria; quality depends on whoever builds the model.",
+    "Data quality is left to whoever builds the model.",
+    "Basic checks are done, without written criteria.",
     "Quality criteria exist, but representativeness and bias are not tested regularly.",
     "Quality, representativeness and bias are tested against criteria before use."
    ],
@@ -328,7 +338,8 @@
    "p": 1,
    "q": "How is personal and confidential data protected in AI systems?",
    "o": [
-    "Nothing specific to AI is in place beyond general data protection rules.",
+    "There is no measure specific to AI.",
+    "General data protection rules apply; AI scenarios are not covered.",
     "Privacy review is defined for AI projects, but is sometimes skipped.",
     "Every AI system passes a privacy and security review, and access and retention are controlled."
    ],
@@ -348,7 +359,8 @@
    "p": 1,
    "q": "What controls apply when employees use generative AI tools?",
    "o": [
-    "Use is open; staff have been warned at most.",
+    "Use is open and nobody monitors it.",
+    "Staff have been warned, but there are no clear rules.",
     "There is an approved tool list and a usage rule; compliance is not checked.",
     "Approved tools, data-sharing limits and technical controls work together, and use is monitored."
    ],
@@ -369,7 +381,8 @@
    "p": 3,
    "q": "How are AI systems specified and designed?",
    "o": [
-    "Work starts without written requirements.",
+    "Development starts without written requirements.",
+    "Requirements are agreed verbally or in scattered notes.",
     "A design process is defined, but documentation varies by team.",
     "Purpose, limits, requirements and design choices are documented for every system."
    ],
@@ -390,7 +403,8 @@
    "p": 2,
    "q": "What must an AI system pass before it goes live?",
    "o": [
-    "There is no formal approval step before launch.",
+    "There is no approval step.",
+    "Technical tests are run; business and risk approval is informal.",
     "Release criteria exist, but fairness, safety and explainability are not always tested.",
     "No system goes live without meeting documented criteria and receiving a formal approval."
    ],
@@ -412,7 +426,8 @@
    "p": 2,
    "q": "How do you monitor AI systems in operation?",
    "o": [
-    "There is no monitoring; we react when someone reports a problem.",
+    "There is no monitoring after launch.",
+    "We react when someone reports a problem.",
     "Critical systems are monitored, without defined thresholds.",
     "All systems have thresholds, alerts and event logs, and deviations are investigated."
    ],
@@ -433,7 +448,8 @@
    "p": 2,
    "q": "What happens when an AI system fails or needs to be retired?",
    "o": [
-    "There is no plan; the team improvises.",
+    "There is no plan.",
+    "The team improvises when it happens.",
     "Incident and shutdown steps are written, but have not been tested.",
     "Incidents are logged, users are informed and root causes are corrected; systems can be rolled back."
    ],
@@ -453,7 +469,8 @@
    "p": 1,
    "q": "When does a person step in to an AI-supported decision?",
    "o": [
-    "It is not defined; people check outputs only if they have doubts.",
+    "It is not defined; outputs are used as they come.",
+    "People check outputs when they have doubts.",
     "Review points are defined for some systems, but the authority to override is unclear.",
     "Each relevant system has defined review points and people with the authority to override or stop it."
    ],
@@ -475,7 +492,8 @@
    "p": 2,
    "q": "Do people have the skills to use and oversee AI?",
    "o": [
-    "There is no structured training, only occasional awareness sessions.",
+    "There is no training.",
+    "General awareness sessions are held from time to time.",
     "Training exists for some roles; required skills are not defined.",
     "Skills are defined by role, training is mandatory and its effect is checked."
    ],
@@ -496,7 +514,8 @@
    "p": 2,
    "q": "Can employees and affected people raise concerns about an AI system?",
    "o": [
-    "There is no dedicated channel.",
+    "There is no channel.",
+    "Concerns go to general support or a line manager.",
     "A channel is defined, but few people know about it or trust it.",
     "Employees and external parties can report safely, and every report is handled within a set time."
    ],
@@ -518,7 +537,8 @@
    "p": 3,
    "q": "Are people told when they are dealing with AI, and what its limits are?",
    "o": [
-    "There is no rule; people are usually not told.",
+    "No information is given.",
+    "Some teams mention it at their own discretion.",
     "A disclosure rule exists, but its application varies.",
     "Users are told that AI is involved, what it is for, its limits and how to reach a person."
    ],
@@ -538,7 +558,8 @@
    "p": 2,
    "q": "How do you decide whether an AI initiative is worth it?",
    "o": [
-    "There is no business case; benefits are described in general terms.",
+    "There is no business case.",
+    "The expected benefit is described in general terms.",
     "A business case is prepared for large projects, without a baseline.",
     "Every initiative starts with a baseline, expected benefit, full cost and a non-AI alternative."
    ],
@@ -558,7 +579,8 @@
    "p": 2,
    "q": "How is AI performance measured and reported?",
    "o": [
-    "It is not measured; at most, success stories are shared.",
+    "It is not measured.",
+    "Success stories are shared, without data.",
     "Selected projects have metrics; there is no overall view.",
     "Business value, risk and control metrics are reported to top management on a regular schedule."
    ],
@@ -579,7 +601,8 @@
    "p": 3,
    "q": "Is your AI governance independently checked?",
    "o": [
-    "There is no check unless a problem occurs.",
+    "No checks are made.",
+    "It is reviewed only when a problem occurs.",
     "Internal audit has touched on AI, but there is no plan.",
     "Internal audit covers AI on a plan, and top management reviews the results."
    ],
@@ -600,7 +623,8 @@
    "p": 3,
    "q": "How do you improve and fund AI governance?",
    "o": [
-    "There is no dedicated budget; progress depends on individual effort.",
+    "There is no dedicated budget or improvement work.",
+    "Improvements depend on individual effort.",
     "A plan exists, but resources are not secured.",
     "Budget, people and tools are assigned, and improvement actions are tracked to completion."
    ],
