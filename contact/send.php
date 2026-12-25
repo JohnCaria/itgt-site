@@ -4,8 +4,7 @@ declare(strict_types=1);
 mb_internal_encoding('UTF-8');
 date_default_timezone_set('Europe/Istanbul');
 
-const TO      = 'info@itgovernanceturkey.com';
-const FROM    = 'info@itgovernanceturkey.com';
+const TO      = 'cantekinertekin' . '@' . 'itgovernanceturkey.com';   // info@ mailbox is out of order (2026-12-25)
 const DATADIR_OUT = __DIR__ . '/../../itgt-contact-data';   // outside public_html when the host allows it
 const DATADIR_IN  = __DIR__ . '/../contact-data';
 const MAX_PER_HOUR = 5;

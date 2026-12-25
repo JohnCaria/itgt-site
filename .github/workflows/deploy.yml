@@ -41,7 +41,7 @@ jobs:
           # SMTP credentials for assets/lib/mail.php, stored next to public_html (never inside it)
           if [ -n "$SMTP_PASSWORD" ]; then
             umask 077
-            jq -n --arg p "$SMTP_PASSWORD" '{host:"smtp.hostinger.com",port:465,user:"info@itgovernanceturkey.com",pass:$p}' > /tmp/smtp.json
+            jq -n --arg p "$SMTP_PASSWORD" '{host:"smtp.hostinger.com",port:465,user:"bd@itgovernanceturkey.com",pass:$p}' > /tmp/smtp.json
             lftp -u "$FTP_USER,$FTP_PASSWORD" 45.84.207.115 <<'LFTP'
           set cmd:fail-exit yes
           set ftp:ssl-allow yes
