@@ -81,5 +81,6 @@ if (function_exists('curl_init')) {
 }
 $j = json_decode((string)(json_decode((string)$raw, true)['text'] ?? ''), true);
 if (!is_array($j) || !is_string($j['ozet'] ?? null) || $j['ozet'] === '') out(502, ['error' => 'upstream']);
+array_walk_recursive($j, static function (&$x) { if (is_string($x)) $x = preg_replace('/\s*—\s*|\s+[–-]\s+/u', ', ', $x); });
 $list = static fn($x, $k) => array_slice(array_values(array_filter(is_array($x) ? $x : [], static fn($s) => is_string($s) && trim($s) !== '')), 0, $k);
 out(200, ['summary' => $j['ozet'], 'strengths' => $list($j['guclu'] ?? [], 2), 'gaps' => $list($j['acik'] ?? [], 3)]);
