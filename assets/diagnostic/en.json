@@ -52,7 +52,7 @@
   "intro": "24 questions across six domains, about ten minutes. For each question, pick the statement that best describes how things work today, not how they should work.",
   "facts": [
    "9 questions based on ISO/IEC 42001, 6 on ITGT's own approach, 5 on the EU AI Act and 4 on the NIST AI RMF",
-   "Results appear on screen; no email address required"
+   "Your result opens on screen as soon as you finish"
   ],
   "role": "Your role (optional)",
   "roles": [
@@ -65,7 +65,7 @@
   ],
   "start": "Start the test",
   "resume": "Continue where you left off",
-  "privacy": "Scores are calculated in your browser. Your answers and selected role are sent to an AI service that writes the executive summary, and to ITGT as an anonymous result notice. ITGT learns who you are only if you share your contact details at the end.",
+  "privacy": "Your name, organization and email go only to ITGT, together with your result. Your answers and role also go to an AI service that writes the executive summary, without your name, organization or email. We contact you only if you tick the box or request a conversation.",
   "q": "Question",
   "of": "of",
   "level": "Level",
@@ -108,15 +108,15 @@
   "iso": "ISO/IEC 42001:2023",
   "nist": "NIST AI RMF 1.0",
   "lead": "Discuss this result with us",
-  "leadP": "Leave your details and we will interpret your result together in a free 30-minute conversation. We reply within one business day.",
+  "leadP": "We will interpret your result together in a free 30-minute conversation and reply within one business day. One click is enough, we already have your details.",
   "fName": "Full name",
   "fOrg": "Organization",
   "fMail": "Corporate email",
-  "fOk": "I agree to my personal data and test result being processed in order to respond to my request.",
+  "fOk": "ITGT may contact me about my result (optional)",
   "fSend": "Request a conversation",
   "fBusy": "Sending…",
   "fDone": "Thank you. Your request and result have reached us; we will reply within one business day.",
-  "fNeed": "Please fill in all fields with a valid email address and tick the consent box.",
+  "fNeed": "Please enter your name, organization and a valid email address.",
   "fErr": "Your request could not be sent. Please write to info@itgovernanceturkey.com.",
   "print": "Save as PDF",
   "again": "Start over",

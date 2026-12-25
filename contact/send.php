@@ -79,16 +79,8 @@ $body = "Web sitesi iletişim formu / Website contact form\n\n";
 foreach ($labels as $k => $l) { $body .= $l . ': ' . ($d[$k] !== '' ? $d[$k] : '-') . "\n"; }
 $body .= "\nDil / Language: " . strtoupper($lang) . "\nZaman / Time: " . date('Y-m-d H:i') . "\n";
 
-$subject = '=?UTF-8?B?' . base64_encode('Görüşme talebi / Website: ' . $d['org'] . ' – ' . $d['name']) . '?=';
-$headers = implode("\r\n", [
-    'From: ITGT Website <' . FROM . '>',
-    'Reply-To: ' . $d['email'],
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: 8bit',
-    'X-Mailer: ITGT-Site',
-]);
-$sent = @mail(TO, $subject, $body, $headers, '-f' . FROM);
+require __DIR__ . '/../assets/lib/mail.php';
+$sent = itgt_mail(TO, 'Görüşme talebi: ' . $d['org'] . ', ' . $d['name'], $body, $d['email']);
 
 if ($sent || $logged) finish(true);
 finish(false, 'send');

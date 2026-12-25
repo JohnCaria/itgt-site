@@ -1,6 +1,5 @@
 <?php
-/* AI-GMM result notice by mail. Without contact details the notice is anonymous.
-   Nothing is stored on the server except a hashed hourly counter. */
+/* AI-GMM result notice by mail. */
 declare(strict_types=1);
 mb_internal_encoding('UTF-8');
 date_default_timezone_set('Europe/Istanbul');
@@ -22,14 +21,13 @@ $in = json_decode((string)file_get_contents('php://input', false, null, 0, 8000)
 if (!is_array($in) || !is_array($in['a'] ?? null)) out(400, ['error' => 'input']);
 $lang = ($in['lang'] ?? '') === 'tr' ? 'TR' : 'EN';
 
-/* optional contact details */
-$c = null;
-if (is_array($in['contact'] ?? null)) {
-    $f = static fn(string $k, int $n): string => trim(mb_substr((string)preg_replace('/[\x00-\x1F\x7F\s]+/u', ' ', is_string($in['contact'][$k] ?? null) ? $in['contact'][$k] : ''), 0, $n));
-    if ($f('website', 50) !== '') out(200, ['ok' => true]);                 // honeypot
-    $c = ['name' => $f('name', 120), 'org' => $f('org', 160), 'email' => $f('email', 160)];
-    if ($c['name'] === '' || $c['org'] === '' || !filter_var($c['email'], FILTER_VALIDATE_EMAIL) || ($in['contact']['consent'] ?? false) !== true) out(422, ['error' => 'need']);
-}
+/* contact details, asked before the test starts */
+$f = static fn(string $k, int $n): string => trim(mb_substr((string)preg_replace('/[\x00-\x1F\x7F\s]+/u', ' ', is_string($in['who'][$k] ?? null) ? $in['who'][$k] : ''), 0, $n));
+$c = ['name' => $f('name', 120), 'org' => $f('org', 160), 'email' => $f('email', 160)];
+if ($c['name'] === '' || $c['org'] === '' || !filter_var($c['email'], FILTER_VALIDATE_EMAIL)) out(422, ['error' => 'need']);
+if ($f('website', 50) !== '') out(200, ['ok' => true]);                 // honeypot
+$request = ($in['request'] ?? false) === true;
+$may = $request || ($in['who']['ok'] ?? false) === true;
 
 /* scores are recomputed here; the notice is always written in Turkish */
 $D = json_decode((string)file_get_contents(__DIR__ . '/tr.json'), true);
@@ -58,17 +56,11 @@ if (count($hits) >= MAX_PER_HOUR) out(429, ['error' => 'rate']);
 $hits[] = $now; @file_put_contents($rl, implode("\n", $hits), LOCK_EX);
 
 $head = 'Seviye ' . ($lv + 1) . ' ' . $D['levels'][$lv] . ', ' . $score . '/100';
-$subject = $c ? 'Olgunluk testi, görüşme talebi: ' . $c['org'] . ', ' . $c['name'] . ' (' . $head . ')' : 'Olgunluk testi çözüldü: ' . $head . ' (' . $role . ', ' . $lang . ')';
-$b = $c ? "Ad Soyad: {$c['name']}\nKurum: {$c['org']}\nE-posta: {$c['email']}\n" : "Kimlik: anonim, kişi iletişim bilgisi bırakmadı\n";
-$b .= "Rol: $role\nDil: $lang\nZaman: " . date('d.m.Y H:i') . "\n\nSONUÇ\n$head\n\n";
+$subject = ($request ? 'Görüşme talebi, olgunluk testi: ' : 'Olgunluk testi çözüldü: ') . $c['org'] . ', ' . $c['name'] . ' (' . $head . ')';
+$b = "Ad Soyad: {$c['name']}\nKurum: {$c['org']}\nE-posta: {$c['email']}\nRol: $role\n";
+$b .= 'İletişim izni: ' . ($request ? 'Evet, görüşme istedi' : ($may ? 'Evet' : 'Hayır, yalnızca testi çözdü')) . "\nDil: $lang\nZaman: " . date('d.m.Y H:i') . "\n\nSONUÇ\n$head\n\n";
 foreach ($m as $k => $x) $b .= $D['domains'][$k] . ': ' . (int)round($x * 100 / 3) . "/100\n";
 $b .= "\nEN ZAYIF BEŞ YANIT\n" . implode("\n", array_map(static fn($x) => $x[2], array_slice($items, 0, 5))) . "\n\nTÜM YANITLAR\n" . implode("\n", $all) . "\n";
 
-$from = 'info@' . DOMAIN;
-$to = 'cantekinertekin' . '@' . DOMAIN;
-$h = ['From: ITGT Olgunluk Testi <' . $from . '>', 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', 'X-Mailer: ITGT-Site'];
-if ($c) $h[] = 'Reply-To: ' . $c['email'];
-$enc = mb_encode_mimeheader($subject, 'UTF-8', 'B', "\r\n");
-$ok = getenv('ITGT_MAIL_LOG') ? (bool)file_put_contents(getenv('ITGT_MAIL_LOG'), "TO $to\nSUBJ $subject\n" . implode("\n", $h) . "\n\n$b\n=====\n", FILE_APPEND)
-    : @mail($to, $enc, chunk_split(base64_encode($b)), implode("\r\n", $h), '-f' . $from);
-$ok ? out(200, ['ok' => true]) : out(502, ['error' => 'send']);
+require __DIR__ . '/../lib/mail.php';
+itgt_mail('cantekinertekin' . '@' . DOMAIN, $subject, $b, $c['email'], 'ITGT Olgunluk Testi') ? out(200, ['ok' => true]) : out(502, ['error' => 'send']);

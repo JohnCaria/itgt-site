@@ -22,6 +22,7 @@ jobs:
         env:
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
         run: |
           test -n "$FTP_USER" && test -n "$FTP_PASSWORD" || { echo "FTP_USER / FTP_PASSWORD secrets are missing"; exit 1; }
           lftp -u "$FTP_USER,$FTP_PASSWORD" 45.84.207.115 <<'LFTP'
@@ -37,3 +38,22 @@ jobs:
           mirror -R --verbose --parallel=4 --exclude-glob .git/ --exclude-glob .github/ --exclude-glob README.md ./ ./
           bye
           LFTP
+          # SMTP credentials for assets/lib/mail.php, stored next to public_html (never inside it)
+          if [ -n "$SMTP_PASSWORD" ]; then
+            umask 077
+            jq -n --arg p "$SMTP_PASSWORD" '{host:"smtp.hostinger.com",port:465,user:"info@itgovernanceturkey.com",pass:$p}' > /tmp/smtp.json
+            lftp -u "$FTP_USER,$FTP_PASSWORD" 45.84.207.115 <<'LFTP'
+          set cmd:fail-exit yes
+          set ftp:ssl-allow yes
+          set ssl:verify-certificate no
+          set net:max-retries 2
+          set net:timeout 30
+          cd public_html || cd domains/itgovernanceturkey.com/public_html
+          cd ../itgt-contact-data
+          put /tmp/smtp.json -o smtp.json
+          bye
+          LFTP
+            rm -f /tmp/smtp.json
+          else
+            echo "SMTP_PASSWORD secret is not set; site mail stays in the queue"
+          fi

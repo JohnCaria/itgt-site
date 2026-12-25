@@ -52,7 +52,7 @@
   "intro": "Altı alanda 24 soru, yaklaşık on dakika. Her soruda olması gerekeni değil, bugün işlerin nasıl yürüdüğünü en iyi anlatan ifadeyi seçin.",
   "facts": [
    "9 soru ISO/IEC 42001, 6 soru ITGT yaklaşımı, 5 soru EU AI Act, 4 soru NIST AI RMF temelli",
-   "Sonuç ekranda açılır, e-posta adresi istenmez"
+   "Sonucunuz test biter bitmez ekranda açılır"
   ],
   "role": "Rolünüz (isteğe bağlı)",
   "roles": [
@@ -65,7 +65,7 @@
   ],
   "start": "Teste başlayın",
   "resume": "Kaldığınız yerden devam edin",
-  "privacy": "Puanlar tarayıcınızda hesaplanır. Yanıtlarınız ve seçtiğiniz rol, yönetici özetini yazan bir yapay zeka servisine ve anonim sonuç bildirimi olarak ITGT'ye gönderilir. ITGT kim olduğunuzu yalnızca sonda iletişim bilginizi paylaşırsanız öğrenir.",
+  "privacy": "Adınız, kurumunuz ve e-postanız sonucunuzla birlikte yalnızca ITGT'ye gider. Yanıtlarınız ve rolünüz, yönetici özetini yazan bir yapay zeka servisine de gönderilir; bu servise adınız, kurumunuz ve e-postanız gitmez. Sizinle yalnızca kutuyu işaretlerseniz veya görüşme talep ederseniz iletişime geçeriz.",
   "q": "Soru",
   "of": "/",
   "level": "Seviye",
@@ -108,15 +108,15 @@
   "iso": "ISO/IEC 42001:2023",
   "nist": "NIST AI RMF 1.0",
   "lead": "Bu sonucu birlikte değerlendirelim",
-  "leadP": "Bilgilerinizi bırakın, sonucunuzu 30 dakikalık ücretsiz bir görüşmede birlikte yorumlayalım. Bir iş günü içinde dönüyoruz.",
+  "leadP": "Sonucunuzu 30 dakikalık ücretsiz bir görüşmede birlikte yorumlayalım, bir iş günü içinde dönelim. Bilgileriniz bizde, tek tık yeterli.",
   "fName": "Ad Soyad",
   "fOrg": "Kurum",
   "fMail": "Kurumsal e-posta",
-  "fOk": "Talebimin yanıtlanması için kişisel verilerimin ve test sonucumun işlenmesini kabul ediyorum.",
+  "fOk": "ITGT sonucumla ilgili benimle iletişime geçebilir (isteğe bağlı)",
   "fSend": "Görüşme talep edin",
   "fBusy": "Gönderiliyor…",
   "fDone": "Teşekkürler. Talebiniz ve sonucunuz bize ulaştı, bir iş günü içinde döneceğiz.",
-  "fNeed": "Lütfen tüm alanları geçerli bir e-posta adresiyle doldurun ve onay kutusunu işaretleyin.",
+  "fNeed": "Lütfen adınızı, kurumunuzu ve geçerli bir e-posta adresi yazın.",
   "fErr": "Talebiniz gönderilemedi. Lütfen info@itgovernanceturkey.com adresine yazın.",
   "print": "PDF olarak kaydet",
   "again": "Yeniden başla",
