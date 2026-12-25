@@ -110,7 +110,21 @@
       }).join('') + '</div>' : '<p class="p">' + U.allgood + '</p>') + '</div>' +
       '<div class="dg-panel"><h3 class="d3">' + U.std + '</h3><p class="p">' + U.stdP + '</p><div class="dg-std"><div><div class="lab">' + U.iso + '</div>' + bars(['4', '5', '6', '7', '8', '9', '10', 'A'].map(function (k) { return [(k === 'A' ? '' : k + '. ') + D.clauses[k], clause(k)]; })) +
       '</div><div><div class="lab">' + U.nist + '</div>' + bars(['GOVERN', 'MAP', 'MEASURE', 'MANAGE'].map(function (k) { return [D.nistF[k], fn(k)]; })) + '</div><div><div class="lab">' + U.actT + '</div>' + bars(D.actG.map(function (g, k) { return [g, pct(mean(vals(function (q) { return q.ag === k; })))]; })) + '</div></div></div>' +
-      '<div class="dg-end"><a class="pill solid" href="' + (lang === 'tr' ? '/tr/contact/' : '/contact/') + '">' + U.cta + ARROW + '</a><button type="button" class="tl" id="dg-print">' + U.print + '</button><button type="button" class="tl" id="dg-again">' + U.again + '</button></div></div>';
+      '<div class="dg-panel dg-lead" id="dg-lead">' + (st.lead ? '<p class="lead" role="status">' + U.fDone + '</p>' : '<div><h3 class="d3">' + U.lead + '</h3><p class="p">' + U.leadP + '</p></div><form novalidate>' +
+        '<label class="fld">' + U.fName + '<input name="name" autocomplete="name" maxlength="120" required></label><label class="fld">' + U.fOrg + '<input name="org" autocomplete="organization" maxlength="160" required></label><label class="fld">' + U.fMail + '<input name="email" type="email" autocomplete="email" maxlength="160" required></label>' +
+        '<input class="dg-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><label class="consent"><input name="consent" type="checkbox"><span>' + U.fOk + '</span></label><button type="submit" class="pill solid">' + U.fSend + ARROW + '</button><p class="form-msg" role="status"></p></form>') + '</div>' +
+      '<div class="dg-end"><button type="button" class="tl" id="dg-print">' + U.print + '</button><button type="button" class="tl" id="dg-again">' + U.again + '</button></div></div>';
+    if (!st.sent) { st.sent = 1; save(); notify().catch(function () {}); }
+    var lf = root.querySelector('#dg-lead form');
+    if (lf) lf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = lf.elements, msg = lf.querySelector('.form-msg'), btn = lf.querySelector('button'), say = function (c, t) { msg.className = 'form-msg ' + c; msg.textContent = t; };
+      if (!f.name.value.trim() || !f.org.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim()) || !f.consent.checked) { say('err', U.fNeed); return; }
+      btn.disabled = true; say('', U.fBusy);
+      notify({ name: f.name.value, org: f.org.value, email: f.email.value.trim(), consent: true, website: f.website.value })
+        .then(function (x) { if (!x.ok) throw 0; st.lead = 1; save(); root.querySelector('#dg-lead').innerHTML = '<p class="lead" role="status">' + U.fDone + '</p>'; })
+        .catch(function () { btn.disabled = false; say('err', U.fErr); });
+    });
     on('#dg-print', function () { window.print(); });
     on('#dg-again', function () { st = { stage: 'intro', i: 0, a: {}, role: st.role, sum: {} }; try { sessionStorage.removeItem('itgt-score'); } catch (e) {} go('intro'); });
     if (st.sum && st.sum[lang]) summary(st.sum[lang]); else {
@@ -120,6 +134,9 @@
         .then(function (j) { if (!j || !j.summary) throw 0; if (JSON.stringify(st.a) !== snap) return; st.sum = st.sum || {}; st.sum[lang] = j; save(); summary(j); })
         .catch(function () { var b = root.querySelector('#dg-sum'); if (b && JSON.stringify(st.a) === snap) b.innerHTML = '<p class="p">' + U.sumErr + '</p>'; });
     }
+  }
+  function notify(contact) {
+    return fetch('/assets/diagnostic/notify.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lang: lang, role: st.role, a: st.a, contact: contact || null }) });
   }
   function summary(j) {
     var b = root.querySelector('#dg-sum'); if (!b) return;
