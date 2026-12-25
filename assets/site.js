@@ -43,6 +43,7 @@
     }); })(t);
   }
   // contact form: posts to /contact/send.php (mail + server log); works without JS as a normal POST
+  try { var sf = d.querySelector('form.form input[name=score]'), sc = sessionStorage.getItem('itgt-score'); if (sf && sc && !sf.value) sf.value = sc.slice(0, 60); } catch (e) {}
   var form = d.querySelector('form.form'), msg = form && form.querySelector('.form-msg');
   if (form && msg) {
     var show = function (kind) { msg.className = 'form-msg ' + (kind === 'ok' ? 'ok' : kind === 'busy' ? '' : 'err'); msg.textContent = msg.getAttribute('data-' + kind) || ''; };

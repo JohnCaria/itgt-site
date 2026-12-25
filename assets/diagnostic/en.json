@@ -1,0 +1,657 @@
+{
+ "lang": "en",
+ "domains": [
+  "Strategy and ownership",
+  "Risk and compliance",
+  "Data foundation",
+  "Model lifecycle",
+  "Human oversight",
+  "Value measurement"
+ ],
+ "levels": [
+  "Ad hoc",
+  "Aware",
+  "Defined",
+  "Managed",
+  "Optimized"
+ ],
+ "levelDesc": [
+  "AI is in use but there is no inventory; decisions are made unit by unit.",
+  "Risks are discussed, ownership is partly defined, there is no written rule yet.",
+  "Policy, inventory and an approval process exist; implementation is inconsistent.",
+  "Controls work, reporting is regular, audit-ready evidence is produced.",
+  "Governance increases decision speed; measurement turns into improvement."
+ ],
+ "clauses": {
+  "4": "Context",
+  "5": "Leadership",
+  "6": "Planning",
+  "7": "Support",
+  "8": "Operation",
+  "9": "Performance evaluation",
+  "10": "Improvement",
+  "A": "Annex A controls"
+ },
+ "nistF": {
+  "GOVERN": "Govern",
+  "MAP": "Map",
+  "MEASURE": "Measure",
+  "MANAGE": "Manage"
+ },
+ "ui": {
+  "kicker": "AI-GMM self-assessment",
+  "title": "Start with an honest answer",
+  "intro": "24 questions across six domains, about ten minutes. For each question, pick the statement that best describes how things work today, not how they should work.",
+  "facts": [
+   "Aligned with ISO/IEC 42001:2023 and the NIST AI Risk Management Framework",
+   "Results appear on screen; no email address required",
+   "You can switch language at any point and keep your answers"
+  ],
+  "role": "Your role (optional)",
+  "roles": [
+   "Board or C-level",
+   "IT or technology",
+   "Risk, compliance or legal",
+   "Data or AI",
+   "Business unit",
+   "Other"
+  ],
+  "start": "Start the test",
+  "resume": "Continue where you left off",
+  "privacy": "Scores are calculated in your browser. To write the executive summary, only your scores and selected role are sent to an AI service. ITGT does not store your answers.",
+  "q": "Question",
+  "of": "of",
+  "level": "Level",
+  "prev": "Previous",
+  "na": "Not applicable: we do not develop or train our own models",
+  "lang": "Türkçe devam et",
+  "resK": "Your result",
+  "overall": "Overall maturity",
+  "score": "Score",
+  "cap": "Your average alone would give a higher level. The overall level cannot be more than one step above your weakest domain, because governance breaks at its weakest point.",
+  "radar": "Profile across six domains",
+  "heat": "Heat map",
+  "heatP": "Each cell is one question. Lighter cells are weaker; start there.",
+  "prio": "Priority",
+  "naS": "N/A",
+  "sum": "Executive summary",
+  "sumAi": "Written by AI from your scores",
+  "sumWait": "Writing your summary…",
+  "sumErr": "The summary could not be written right now. Your scores, heat map and 90-day plan are complete.",
+  "str": "Strengths",
+  "gap": "Priority gaps",
+  "plan": "Your 90-day plan",
+  "planP": "The six actions that move you forward most, ordered by lowest level and by what the other controls depend on.",
+  "ph": [
+   "Days 0 to 30",
+   "Days 31 to 60",
+   "Days 61 to 90"
+  ],
+  "phT": [
+   "Lay the foundation",
+   "Put controls to work",
+   "Prove it works"
+  ],
+  "now": "Now",
+  "allgood": "No question scored below Level 5. Your next step is independent verification.",
+  "std": "Standards view",
+  "stdP": "An indicative reading of your answers against the two frameworks. It is not an audit or a statement of conformity.",
+  "iso": "ISO/IEC 42001:2023",
+  "nist": "NIST AI RMF 1.0",
+  "cta": "Discuss this result with us",
+  "print": "Save as PDF",
+  "again": "Start over",
+  "scoreMsg": "AI-GMM"
+ },
+ "questions": [
+  {
+   "id": "s1",
+   "d": 0,
+   "iso": [
+    "5.2",
+    "A.2.2",
+    "A.2.4"
+   ],
+   "nist": [
+    "GOVERN 1.2"
+   ],
+   "na": 0,
+   "p": 1,
+   "q": "Do you have a policy that governs how AI is developed, bought and used?",
+   "o": [
+    "There is no policy; each team sets its own rules.",
+    "The need is recognized; a draft or informal guidance is circulating.",
+    "An approved policy exists, but many teams do not apply it.",
+    "The policy is applied across the organization, and exceptions are recorded and approved.",
+    "The policy is reviewed on a set schedule and updated using audit findings and incidents."
+   ],
+   "a": "Get a two-page AI policy approved by top management, with a named owner and an exception process."
+  },
+  {
+   "id": "s2",
+   "d": 0,
+   "iso": [
+    "6.2",
+    "A.6.1.2",
+    "A.9.3"
+   ],
+   "nist": [
+    "MAP 1.3"
+   ],
+   "na": 0,
+   "p": 3,
+   "q": "How are AI objectives linked to your business strategy?",
+   "o": [
+    "There are no AI objectives; projects start on individual initiative.",
+    "Goals are discussed, but nothing is written down.",
+    "Written objectives exist, with no measures or owners attached.",
+    "Every objective has a measure, an owner and a deadline, and progress is tracked.",
+    "Objectives are revised with the strategy cycle, and weak initiatives are stopped."
+   ],
+   "a": "Set three to five AI objectives with a measure, an owner and a deadline, and tie each to a strategic priority."
+  },
+  {
+   "id": "s3",
+   "d": 0,
+   "iso": [
+    "5.1",
+    "5.3",
+    "A.3.2"
+   ],
+   "nist": [
+    "GOVERN 2.1",
+    "GOVERN 2.3"
+   ],
+   "na": 0,
+   "p": 1,
+   "q": "Who is accountable for AI decisions?",
+   "o": [
+    "It is unclear who approves an AI system or answers for its results.",
+    "IT carries the responsibility in practice, without a formal mandate.",
+    "Roles are defined on paper, but decisions often bypass them.",
+    "Approval rights and accountability are assigned for every system, and top management receives regular reports.",
+    "The board or executive committee owns AI risk decisions, and roles are adjusted as the portfolio changes."
+   ],
+   "a": "Name one executive accountable for AI and publish who approves, who is consulted and who can stop a system."
+  },
+  {
+   "id": "s4",
+   "d": 0,
+   "iso": [
+    "4.3",
+    "A.4.2"
+   ],
+   "nist": [
+    "GOVERN 1.6"
+   ],
+   "na": 0,
+   "p": 1,
+   "q": "Do you know which AI systems are in use across the organization?",
+   "o": [
+    "No. There is no list.",
+    "Some teams keep partial lists that are out of date.",
+    "A central inventory exists, but it misses AI embedded in purchased software and tools staff adopt themselves.",
+    "The inventory covers built, bought and embedded AI, with an owner, a purpose and a risk class for each.",
+    "The inventory updates through procurement and change processes and drives review priorities."
+   ],
+   "a": "Build one inventory covering built, bought and embedded AI, and record the owner, purpose and risk class of each."
+  },
+  {
+   "id": "r1",
+   "d": 1,
+   "iso": [
+    "6.1.2",
+    "8.2"
+   ],
+   "nist": [
+    "GOVERN 1.3",
+    "MANAGE 1.2"
+   ],
+   "na": 0,
+   "p": 1,
+   "q": "How do you assess the risks of AI systems?",
+   "o": [
+    "AI risks are not assessed.",
+    "Risks are discussed case by case, mostly as an IT security matter.",
+    "A method and risk criteria are defined, but only some systems are assessed.",
+    "Every system is assessed before launch and after major changes, and treatment plans are followed up.",
+    "Assessment results shape risk appetite, investment decisions and the control set."
+   ],
+   "a": "Define AI risk criteria and acceptance thresholds, then assess your five most critical systems first."
+  },
+  {
+   "id": "r2",
+   "d": 1,
+   "iso": [
+    "6.1.4",
+    "8.4",
+    "A.5.2"
+   ],
+   "nist": [
+    "MAP 5.1"
+   ],
+   "na": 0,
+   "p": 2,
+   "q": "Do you evaluate how your AI systems affect people and society?",
+   "o": [
+    "This has never been considered.",
+    "Concerns come up in discussion, without a formal assessment.",
+    "An impact assessment template exists and is used for some projects.",
+    "Impact on affected groups is assessed and documented for every relevant system, including foreseeable misuse.",
+    "Results change design and launch decisions and are repeated through the life of the system."
+   ],
+   "a": "Run a documented impact assessment on every system that affects customers, employees or citizens."
+  },
+  {
+   "id": "r3",
+   "d": 1,
+   "iso": [
+    "4.1",
+    "4.2",
+    "A.8.5"
+   ],
+   "nist": [
+    "GOVERN 1.1"
+   ],
+   "na": 0,
+   "p": 1,
+   "q": "How ready are you for AI regulation such as the EU AI Act, KVKK and GDPR?",
+   "o": [
+    "We have not looked at which rules apply to us.",
+    "We follow developments, but have not analyzed the impact.",
+    "We know our role and the risk class of our main systems; gaps are listed.",
+    "A compliance plan is under way with owners, deadlines and evidence for each obligation.",
+    "Obligations are built into processes, and regulatory changes are tracked and absorbed on a schedule."
+   ],
+   "a": "Determine your role and the risk class of each system, then turn the gaps into a dated compliance plan."
+  },
+  {
+   "id": "r4",
+   "d": 1,
+   "iso": [
+    "8.1",
+    "A.10.2",
+    "A.10.3"
+   ],
+   "nist": [
+    "GOVERN 6.1",
+    "MANAGE 3.1"
+   ],
+   "na": 0,
+   "p": 2,
+   "q": "How do you manage AI that comes from suppliers and partners?",
+   "o": [
+    "Supplier AI is not reviewed separately.",
+    "We rely on standard contracts and supplier statements.",
+    "AI questions are part of supplier selection, but applied unevenly.",
+    "Responsibilities, documentation and incident duties are set in contracts, and critical suppliers are monitored.",
+    "Supplier performance and risk are reviewed regularly, with fallback plans for critical services."
+   ],
+   "a": "Add AI clauses to contracts covering responsibilities, documentation, incident notice and data use."
+  },
+  {
+   "id": "d1",
+   "d": 2,
+   "iso": [
+    "A.4.3",
+    "A.7.3",
+    "A.7.5"
+   ],
+   "nist": [
+    "MAP 2.3"
+   ],
+   "na": 1,
+   "p": 2,
+   "q": "Do you know where the data behind your AI models comes from?",
+   "o": [
+    "Sources are not recorded.",
+    "The model team knows the sources, but they are not documented.",
+    "Sources and usage rights are documented for some models.",
+    "Origin, rights and changes are recorded for every model and can be traced.",
+    "Traceability is automated, and a source with a problem can be isolated quickly."
+   ],
+   "a": "Document the origin, usage rights and change history of the data behind each critical model."
+  },
+  {
+   "id": "d2",
+   "d": 2,
+   "iso": [
+    "A.7.4",
+    "A.7.6"
+   ],
+   "nist": [
+    "MEASURE 2.11"
+   ],
+   "na": 1,
+   "p": 2,
+   "q": "How do you ensure that training and test data are fit for purpose?",
+   "o": [
+    "Data quality is left to whoever builds the model.",
+    "Basic checks are done, without written criteria.",
+    "Quality criteria exist, but representativeness and bias are not tested regularly.",
+    "Quality, representativeness and bias are tested against criteria before use.",
+    "Data quality is monitored in operation, and the findings feed retraining decisions."
+   ],
+   "a": "Write acceptance criteria for quality, representativeness and bias, and block models whose data fails them."
+  },
+  {
+   "id": "d3",
+   "d": 2,
+   "iso": [
+    "A.7.2"
+   ],
+   "nist": [
+    "MEASURE 2.10"
+   ],
+   "na": 0,
+   "p": 1,
+   "q": "How is personal and confidential data protected in AI systems?",
+   "o": [
+    "There is no measure specific to AI.",
+    "General data protection rules apply; AI scenarios are not covered.",
+    "Privacy review is defined for AI projects, but is sometimes skipped.",
+    "Every AI system passes a privacy and security review, and access and retention are controlled.",
+    "Privacy is built in from design, and controls are tested regularly against new threats."
+   ],
+   "a": "Make privacy and security review a mandatory step for every AI project, before any data is used."
+  },
+  {
+   "id": "d4",
+   "d": 2,
+   "iso": [
+    "A.9.2",
+    "A.9.4"
+   ],
+   "nist": [
+    "GOVERN 1.4"
+   ],
+   "na": 0,
+   "p": 1,
+   "q": "What controls apply when employees use generative AI tools?",
+   "o": [
+    "Use is open and nobody monitors it.",
+    "Staff have been warned, but there are no clear rules.",
+    "There is an approved tool list and a usage rule; compliance is not checked.",
+    "Approved tools, data-sharing limits and technical controls work together, and use is monitored.",
+    "Usage data and incidents are used to update rules, tools and training."
+   ],
+   "a": "Publish an approved tool list and a one-page rule on which data must never be entered, and back it with technical controls."
+  },
+  {
+   "id": "m1",
+   "d": 3,
+   "iso": [
+    "A.6.1.3",
+    "A.6.2.2",
+    "A.6.2.3"
+   ],
+   "nist": [
+    "MAP 1.6"
+   ],
+   "na": 1,
+   "p": 3,
+   "q": "How are AI systems specified and designed?",
+   "o": [
+    "Development starts without written requirements.",
+    "Requirements are agreed verbally or in scattered notes.",
+    "A design process is defined, but documentation varies by team.",
+    "Purpose, limits, requirements and design choices are documented for every system.",
+    "Lessons from live systems update the design standards."
+   ],
+   "a": "Introduce one design record per system covering purpose, limits, requirements and key design choices."
+  },
+  {
+   "id": "m2",
+   "d": 3,
+   "iso": [
+    "A.6.2.4",
+    "A.6.2.5"
+   ],
+   "nist": [
+    "MEASURE 2.3",
+    "MANAGE 1.1"
+   ],
+   "na": 0,
+   "p": 2,
+   "q": "What must an AI system pass before it goes live?",
+   "o": [
+    "There is no approval step.",
+    "Technical tests are run; business and risk approval is informal.",
+    "Release criteria exist, but fairness, safety and explainability are not always tested.",
+    "No system goes live without meeting documented criteria and receiving a formal approval.",
+    "Release criteria are tightened using results from live systems, with independent review for high-risk ones."
+   ],
+   "a": "Set a release gate with written criteria for performance, fairness and security, and a named approver."
+  },
+  {
+   "id": "m3",
+   "d": 3,
+   "iso": [
+    "8.1",
+    "A.6.2.6",
+    "A.6.2.8"
+   ],
+   "nist": [
+    "MEASURE 2.4",
+    "MANAGE 4.1"
+   ],
+   "na": 0,
+   "p": 2,
+   "q": "How do you monitor AI systems in operation?",
+   "o": [
+    "There is no monitoring after launch.",
+    "We react when someone reports a problem.",
+    "Critical systems are monitored, without defined thresholds.",
+    "All systems have thresholds, alerts and event logs, and deviations are investigated.",
+    "Monitoring detects drift early and triggers retraining or restriction."
+   ],
+   "a": "Define thresholds, alerts and event logs for every live system, and assign who acts when one is breached."
+  },
+  {
+   "id": "m4",
+   "d": 3,
+   "iso": [
+    "10.2",
+    "A.8.4"
+   ],
+   "nist": [
+    "GOVERN 1.7",
+    "MANAGE 2.4"
+   ],
+   "na": 0,
+   "p": 2,
+   "q": "What happens when an AI system fails or needs to be retired?",
+   "o": [
+    "There is no plan.",
+    "The team improvises when it happens.",
+    "Incident and shutdown steps are written, but have not been tested.",
+    "Incidents are logged, users are informed and root causes are corrected; systems can be rolled back.",
+    "Drills and past incidents improve the process, and retirement is planned from the start."
+   ],
+   "a": "Write and rehearse an incident and shutdown procedure, including rollback and user notification."
+  },
+  {
+   "id": "h1",
+   "d": 4,
+   "iso": [
+    "A.9.3"
+   ],
+   "nist": [
+    "GOVERN 3.2",
+    "MAP 3.5"
+   ],
+   "na": 0,
+   "p": 1,
+   "q": "When does a person step in to an AI-supported decision?",
+   "o": [
+    "It is not defined; outputs are used as they come.",
+    "People check outputs when they have doubts.",
+    "Review points are defined for some systems, but the authority to override is unclear.",
+    "Each relevant system has defined review points and people with the authority to override or stop it.",
+    "Override records are analyzed and the level of automation is adjusted accordingly."
+   ],
+   "a": "For each system that affects people, define the review point and who may override or stop it."
+  },
+  {
+   "id": "h2",
+   "d": 4,
+   "iso": [
+    "7.2",
+    "7.3",
+    "A.4.6"
+   ],
+   "nist": [
+    "GOVERN 2.2",
+    "MAP 3.4"
+   ],
+   "na": 0,
+   "p": 2,
+   "q": "Do people have the skills to use and oversee AI?",
+   "o": [
+    "There is no training.",
+    "General awareness sessions are held from time to time.",
+    "Training exists for some roles; required skills are not defined.",
+    "Skills are defined by role, training is mandatory and its effect is checked.",
+    "The skills plan is updated with new systems, and experts are developed internally."
+   ],
+   "a": "Define the AI skills each role needs and launch mandatory training, starting with decision owners."
+  },
+  {
+   "id": "h3",
+   "d": 4,
+   "iso": [
+    "A.3.3",
+    "A.8.3"
+   ],
+   "nist": [
+    "GOVERN 5.1",
+    "MEASURE 3.3"
+   ],
+   "na": 0,
+   "p": 2,
+   "q": "Can employees and affected people raise concerns about an AI system?",
+   "o": [
+    "There is no channel.",
+    "Concerns go to general support or a line manager.",
+    "A channel is defined, but few people know about it or trust it.",
+    "Employees and external parties can report safely, and every report is handled within a set time.",
+    "Reports are analyzed and lead to visible changes in systems and policy."
+   ],
+   "a": "Open a protected reporting channel for employees and external parties, with a set response time."
+  },
+  {
+   "id": "h4",
+   "d": 4,
+   "iso": [
+    "7.4",
+    "A.8.2",
+    "A.6.2.7"
+   ],
+   "nist": [
+    "MAP 2.2",
+    "MEASURE 2.8"
+   ],
+   "na": 0,
+   "p": 3,
+   "q": "Are people told when they are dealing with AI, and what its limits are?",
+   "o": [
+    "No information is given.",
+    "Some teams mention it at their own discretion.",
+    "A disclosure rule exists, but its application varies.",
+    "Users are told that AI is involved, what it is for, its limits and how to reach a person.",
+    "Explanations are tested with users and improved."
+   ],
+   "a": "Tell users where AI is involved, what its limits are and how to reach a person, using one standard text."
+  },
+  {
+   "id": "v1",
+   "d": 5,
+   "iso": [
+    "6.2"
+   ],
+   "nist": [
+    "MAP 1.4",
+    "MAP 3.1"
+   ],
+   "na": 0,
+   "p": 2,
+   "q": "How do you decide whether an AI initiative is worth it?",
+   "o": [
+    "There is no business case.",
+    "The expected benefit is described in general terms.",
+    "A business case is prepared for large projects, without a baseline.",
+    "Every initiative starts with a baseline, expected benefit, full cost and a non-AI alternative.",
+    "Realized benefits are compared with the case and steer the next investment."
+   ],
+   "a": "Require a baseline, expected benefit, full cost and a non-AI alternative before funding any initiative."
+  },
+  {
+   "id": "v2",
+   "d": 5,
+   "iso": [
+    "9.1"
+   ],
+   "nist": [
+    "MEASURE 1.1",
+    "MEASURE 4.3"
+   ],
+   "na": 0,
+   "p": 2,
+   "q": "How is AI performance measured and reported?",
+   "o": [
+    "It is not measured.",
+    "Success stories are shared, without data.",
+    "Selected projects have metrics; there is no overall view.",
+    "Business value, risk and control metrics are reported to top management on a regular schedule.",
+    "Metrics are questioned and refined, and decisions visibly change because of them."
+   ],
+   "a": "Build a one-page dashboard of value, risk and control metrics and take it to top management every quarter."
+  },
+  {
+   "id": "v3",
+   "d": 5,
+   "iso": [
+    "9.2",
+    "9.3"
+   ],
+   "nist": [
+    "GOVERN 1.5",
+    "MEASURE 1.3"
+   ],
+   "na": 0,
+   "p": 3,
+   "q": "Is your AI governance independently checked?",
+   "o": [
+    "No checks are made.",
+    "It is reviewed only when a problem occurs.",
+    "Internal audit has touched on AI, but there is no plan.",
+    "Internal audit covers AI on a plan, and top management reviews the results.",
+    "Findings are closed on time, and independent experts test high-risk systems."
+   ],
+   "a": "Add AI to the internal audit plan and schedule a yearly management review of the results."
+  },
+  {
+   "id": "v4",
+   "d": 5,
+   "iso": [
+    "7.1",
+    "10.1"
+   ],
+   "nist": [
+    "MANAGE 2.2",
+    "MANAGE 4.2"
+   ],
+   "na": 0,
+   "p": 3,
+   "q": "How do you improve and fund AI governance?",
+   "o": [
+    "There is no dedicated budget or improvement work.",
+    "Improvements depend on individual effort.",
+    "A plan exists, but resources are not secured.",
+    "Budget, people and tools are assigned, and improvement actions are tracked to completion.",
+    "Improvement is continuous, and governance measurably speeds up safe decisions."
+   ],
+   "a": "Secure a budget and a named team for AI governance, and track improvement actions in one list."
+  }
+ ]
+}
