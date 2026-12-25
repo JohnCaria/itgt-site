@@ -44,7 +44,7 @@
       '<h2 class="dg-q" tabindex="-1" data-focus>' + esc(q.q) + '</h2><div class="dg-opts">' + q.o.map(function (o, k) {
         return '<button type="button" class="dg-opt' + (has && cur === k ? ' on' : '') + '" aria-pressed="' + (has && cur === k) + '" data-k="' + k + '"><i aria-hidden="true"></i><span>' + esc(o) + '</span></button>';
       }).join('') + (q.na ? '<button type="button" class="dg-opt na' + (has && cur === null ? ' on' : '') + '" aria-pressed="' + (has && cur === null) + '" data-k="na"><i aria-hidden="true"></i><span>' + U.na + '</span></button>' : '') +
-      '</div><div class="dg-nav">' + '<button type="button" class="tl back" id="dg-prev">' + U.prev + '</button><a class="dg-lang" lang="' + (lang === 'tr' ? 'en' : 'tr') + '" href="' + (lang === 'tr' ? '/ai-maturity-test/' : '/tr/ai-maturity-test/') + '#test">' + U.lang + '</a></div></div></div>';
+      '</div><div class="dg-nav">' + '<button type="button" class="tl back" id="dg-prev">' + U.prev + '</button></div></div></div>';
     on('#dg-prev', function () { if (st.i > 0) { st.i--; go('quiz'); } else go('intro'); });
     var lock = false;
     on('.dg-opt', function (b) {

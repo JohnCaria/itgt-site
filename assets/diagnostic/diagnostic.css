@@ -29,7 +29,6 @@
 .dg-opt.on i{border:6px solid var(--navy)}
 .dg-opt.na{border-style:dashed;color:var(--muted)}
 .dg-nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
-.dg-lang{font-size:14px;font-weight:500;padding:12px 0}
 .dg-res{display:flex;flex-direction:column;gap:20px}
 .dg-hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px}
 .dg-panel{padding:38px 42px}

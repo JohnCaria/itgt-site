@@ -44,8 +44,7 @@
   "intro": "Altı alanda 24 soru, yaklaşık on dakika. Her soruda olması gerekeni değil, bugün işlerin nasıl yürüdüğünü en iyi anlatan ifadeyi seçin.",
   "facts": [
    "9 soru ISO/IEC 42001, 5 soru NIST AI RMF, 10 soru ITGT yaklaşımı temelli",
-   "Sonuç ekranda açılır, e-posta adresi istenmez",
-   "İstediğiniz anda dil değiştirebilirsiniz, yanıtlarınız korunur"
+   "Sonuç ekranda açılır, e-posta adresi istenmez"
   ],
   "role": "Rolünüz (isteğe bağlı)",
   "roles": [
@@ -64,7 +63,6 @@
   "level": "Seviye",
   "prev": "Önceki",
   "na": "Geçerli değil: kendi modelimizi geliştirmiyor veya eğitmiyoruz",
-  "lang": "Continue in English",
   "resK": "Sonucunuz",
   "overall": "Genel olgunluk",
   "score": "Puan",

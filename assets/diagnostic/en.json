@@ -44,8 +44,7 @@
   "intro": "24 questions across six domains, about ten minutes. For each question, pick the statement that best describes how things work today, not how they should work.",
   "facts": [
    "9 questions based on ISO/IEC 42001, 5 on the NIST AI RMF and 10 on ITGT's own approach",
-   "Results appear on screen; no email address required",
-   "You can switch language at any point and keep your answers"
+   "Results appear on screen; no email address required"
   ],
   "role": "Your role (optional)",
   "roles": [
@@ -64,7 +63,6 @@
   "level": "Level",
   "prev": "Previous",
   "na": "Not applicable: we do not develop or train our own models",
-  "lang": "Türkçe devam et",
   "resK": "Your result",
   "overall": "Overall maturity",
   "score": "Score",
