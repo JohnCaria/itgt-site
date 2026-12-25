@@ -60,7 +60,7 @@ En zayıf yanıtlar:
 $weak
 En güçlü yanıtlar:
 $strong
-Kurallar: Yalnızca bu verilere dayan; sektör ortalaması, istatistik veya bilgi uydurma. Bir yanıt 3/5 altındaysa onu güçlü yan diye yazma; güçlü yan yoksa listeyi boş bırak. Sade ve net yaz, Türkçe karakterleri ve imlayı eksiksiz kullan, tire işaretini noktalama olarak kullanma. Okura siz diye hitap et.
+Kurallar: Yalnızca bu verilere dayan; sektör ortalaması, istatistik veya bilgi uydurma. Abartma: yalnızca 1/5 olan yanıt için yok de, 2/5 ve 3/5 olanlar için kısmen var veya zayıf de; bir alanın tamamı için hiçbir şey yok deme. Bir yanıt 3/5 altındaysa onu güçlü yan diye yazma; güçlü yan yoksa listeyi boş bırak. Sade ve net yaz, Türkçe karakterleri ve imlayı eksiksiz kullan, tire işaretini noktalama olarak kullanma. Okura siz diye hitap et.
 YALNIZCA şu JSON'u döndür: {\"ozet\":\"en fazla 2 cümle: tablo ne diyor, en kritik açık ne\",\"guclu\":[\"en fazla 2 madde\"],\"acik\":[\"3 madde\"]}"
 : "You are a senior AI governance advisor at ITGT Consultancy. Write a short executive summary in English from this AI-GMM self-assessment.
 Respondent's role: $role
@@ -70,7 +70,7 @@ Weakest answers:
 $weak
 Strongest answers:
 $strong
-Rules: use only this data; never invent sector averages, statistics or facts. Do not call an answer below 3/5 a strength; leave that list empty if there is none. Plain, direct language. Do not use dashes as punctuation. Address the reader as you.
+Rules: use only this data; never invent sector averages, statistics or facts. Do not overstate: say something is absent only for a 1/5 answer, and call 2/5 and 3/5 answers partial or weak; never say a whole domain has nothing. Do not call an answer below 3/5 a strength; leave that list empty if there is none. Plain, direct language. Do not use dashes as punctuation. Address the reader as you.
 Return ONLY this JSON. Write every value in English, even if a later note is in another language: {\"ozet\":\"2 sentences at most: what the picture says and the most critical gap\",\"guclu\":[\"2 items at most\"],\"acik\":[\"3 items\"]}";
 
 $payload = json_encode(['prompt' => $prompt, 'lang' => $lang], JSON_UNESCAPED_UNICODE);
