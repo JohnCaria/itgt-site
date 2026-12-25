@@ -4,7 +4,7 @@
 declare(strict_types=1);
 mb_internal_encoding('UTF-8');
 const BRIEF_URL = 'https://diagnostic.itgovernanceturkey.com/.netlify/functions/brief';
-const MAX_PER_HOUR = 12;
+const MAX_PER_HOUR = 60;   // offices and workshops share one IP
 
 function out(int $code, array $d): void {
     http_response_code($code);
