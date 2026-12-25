@@ -252,7 +252,7 @@
    "na": 0,
    "p": 1,
    "src": "NIST",
-   "q": "How ready are you for AI regulation such as the EU AI Act, KVKK and GDPR?",
+   "q": "How ready are you for AI regulation such as the EU AI Act and KVKK/GDPR (or your country's own data protection law)?",
    "o": [
     "We have not looked at which rules apply to us.",
     "We follow developments, but have not analyzed the impact.",
@@ -269,7 +269,7 @@
    "na": 0,
    "p": 3,
    "src": "ITGT",
-   "q": "How do you handle overlapping requirements such as ISO 42001, ISO 27001, KVKK and the EU AI Act?",
+   "q": "How do you handle overlapping requirements such as ISO 42001, ISO 27001, the EU AI Act and KVKK/GDPR (or your country's own data protection law)?",
    "o": [
     "We have not looked at them together.",
     "Each team handles its own requirement separately.",

@@ -252,7 +252,7 @@
    "na": 0,
    "p": 1,
    "src": "NIST",
-   "q": "EU AI Act, KVKK ve GDPR gibi düzenlemelere ne kadar hazırsınız?",
+   "q": "EU AI Act ve KVKK/GDPR (veya ülkenizin kendi veri koruma kanunu) gibi düzenlemelere ne kadar hazırsınız?",
    "o": [
     "Hangi kuralların bizi bağladığına bakmadık.",
     "Gelişmeleri izliyoruz ancak etki analizi yapmadık.",
@@ -269,7 +269,7 @@
    "na": 0,
    "p": 3,
    "src": "ITGT",
-   "q": "ISO 42001, ISO 27001, KVKK ve EU AI Act gibi örtüşen gereklilikleri nasıl yönetiyorsunuz?",
+   "q": "ISO 42001, ISO 27001, EU AI Act ve KVKK/GDPR (veya ülkenizin kendi veri koruma kanunu) gibi örtüşen gereklilikleri nasıl yönetiyorsunuz?",
    "o": [
     "Bunlara birlikte hiç bakmadık.",
     "Her ekip kendi gerekliliğini ayrı yürütüyor.",
