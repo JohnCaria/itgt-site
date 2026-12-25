@@ -2,7 +2,7 @@
 (function () {
   var root = document.getElementById('dg'); if (!root) return;
   var lang = root.getAttribute('data-lang') === 'tr' ? 'tr' : 'en', V = root.getAttribute('data-v') || '1';
-  var KEY = 'itgt-aigmm5', D, U, Q, st = { stage: 'intro', i: 0, a: {}, role: '', sum: {} };
+  var KEY = 'itgt-aigmm6', D, U, Q, st = { stage: 'intro', i: 0, a: {}, role: '', sum: {} };
   try { var sv = JSON.parse(sessionStorage.getItem(KEY)); if (sv && sv.a) st = sv; } catch (e) {}
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -82,7 +82,7 @@
   function bars(rows) {
     return rows.map(function (r) { return '<div class="dg-b"><span>' + r[0] + '</span><b>' + (r[1] === null ? U.naS : r[1]) + '</b><div aria-hidden="true"><i style="width:' + (r[1] || 0) + '%"></i></div></div>'; }).join('');
   }
-  function refs(q) { return q.src === 'ITGT' ? '<div class="dg-refs"><span>' + U.itgt + '</span></div>' : '<div class="dg-refs"><span>ISO/IEC 42001: ' + q.iso.join(', ') + '</span><span>NIST: ' + q.nist.join(', ') + '</span></div>'; }
+  function refs(q) { return q.src === 'ITGT' ? '<div class="dg-refs"><span>' + U.itgt + '</span></div>' : '<div class="dg-refs">' + (q.act.length ? '<span>EU AI Act: ' + (lang === 'tr' ? 'm. ' : 'Art. ') + q.act.join(', ') + '</span>' : '') + (q.iso.length ? '<span>ISO/IEC 42001: ' + q.iso.join(', ') + '</span>' : '') + (q.nist.length ? '<span>NIST: ' + q.nist.join(', ') + '</span>' : '') + '</div>'; }
 
   function result() {
     var r = score(), same = r.dm.every(function (m) { return m === r.dm[0]; });
@@ -109,7 +109,7 @@
         }).join('') + '</div>' : '';
       }).join('') + '</div>' : '<p class="p">' + U.allgood + '</p>') + '</div>' +
       '<div class="dg-panel"><h3 class="d3">' + U.std + '</h3><p class="p">' + U.stdP + '</p><div class="dg-std"><div><div class="lab">' + U.iso + '</div>' + bars(['4', '5', '6', '7', '8', '9', '10', 'A'].map(function (k) { return [(k === 'A' ? '' : k + '. ') + D.clauses[k], clause(k)]; })) +
-      '</div><div><div class="lab">' + U.nist + '</div>' + bars(['GOVERN', 'MAP', 'MEASURE', 'MANAGE'].map(function (k) { return [D.nistF[k], fn(k)]; })) + '</div></div></div>' +
+      '</div><div><div class="lab">' + U.nist + '</div>' + bars(['GOVERN', 'MAP', 'MEASURE', 'MANAGE'].map(function (k) { return [D.nistF[k], fn(k)]; })) + '</div><div><div class="lab">' + U.actT + '</div>' + bars(D.actG.map(function (g, k) { return [g, pct(mean(vals(function (q) { return q.ag === k; })))]; })) + '</div></div></div>' +
       '<div class="dg-end"><a class="pill solid" href="' + (lang === 'tr' ? '/tr/contact/' : '/contact/') + '">' + U.cta + ARROW + '</a><button type="button" class="tl" id="dg-print">' + U.print + '</button><button type="button" class="tl" id="dg-again">' + U.again + '</button></div></div>';
     on('#dg-print', function () { window.print(); });
     on('#dg-again', function () { st = { stage: 'intro', i: 0, a: {}, role: st.role, sum: {} }; try { sessionStorage.removeItem('itgt-score'); } catch (e) {} go('intro'); });

@@ -38,12 +38,20 @@
   "MEASURE": "Measure",
   "MANAGE": "Manage"
  },
+ "actG": [
+  "Classification, roles and penalties (Art. 5, 6, 25, 26, 99)",
+  "Risk and impact assessment (Art. 9, 27)",
+  "Data and logs (Art. 10, 12, 19, 26)",
+  "Documentation and testing (Art. 11, 13, 15)",
+  "Literacy and transparency (Art. 4, 26, 50, 86)",
+  "Monitoring and serious incidents (Art. 26, 72, 73)"
+ ],
  "ui": {
   "kicker": "AI-GMM self-assessment",
   "title": "Start with an honest answer",
   "intro": "24 questions across six domains, about ten minutes. For each question, pick the statement that best describes how things work today, not how they should work.",
   "facts": [
-   "9 questions based on ISO/IEC 42001, 5 on the NIST AI RMF and 10 on ITGT's own approach",
+   "9 questions based on ISO/IEC 42001, 6 on ITGT's own approach, 5 on the EU AI Act and 4 on the NIST AI RMF",
    "Results appear on screen; no email address required"
   ],
   "role": "Your role (optional)",
@@ -93,9 +101,10 @@
   "now": "Now",
   "allgood": "Every control you were asked about is working. Your next step is independent verification.",
   "top": "Level 5 needs independent evidence, so this self-assessment stops at Level 4.",
-  "std": "Standards view",
+  "std": "Standards and regulation view",
+  "actT": "EU AI Act",
   "itgt": "ITGT approach",
-  "stdP": "An indicative reading of the 14 questions linked to the two frameworks. The 10 ITGT questions are not counted here. It is not an audit or a statement of conformity.",
+  "stdP": "An indicative reading of the 18 questions linked to the three sources. The 6 ITGT questions are not counted here. It is not an audit or a statement of conformity.",
   "iso": "ISO/IEC 42001:2023",
   "nist": "NIST AI RMF 1.0",
   "cta": "Discuss this result with us",
@@ -118,6 +127,8 @@
    "na": 0,
    "p": 1,
    "src": "ISO",
+   "act": [],
+   "ag": -1,
    "q": "Do you have a policy that governs how AI is developed, bought and used?",
    "o": [
     "There is no policy; each team sets its own rules.",
@@ -142,6 +153,8 @@
    "na": 0,
    "p": 1,
    "src": "ISO",
+   "act": [],
+   "ag": -1,
    "q": "Who is accountable for AI decisions?",
    "o": [
     "It is unclear who approves an AI system or answers for its results.",
@@ -164,6 +177,8 @@
    "na": 0,
    "p": 1,
    "src": "NIST",
+   "act": [],
+   "ag": -1,
    "q": "Do you know which AI systems are in use across the organization?",
    "o": [
     "No. There is no list.",
@@ -181,6 +196,8 @@
    "na": 0,
    "p": 1,
    "src": "ITGT",
+   "act": [],
+   "ag": -1,
    "q": "How does AI reach your board or executive committee?",
    "o": [
     "It does not reach them.",
@@ -204,6 +221,10 @@
    "na": 0,
    "p": 1,
    "src": "ISO",
+   "act": [
+    "9"
+   ],
+   "ag": 1,
    "q": "How do you assess the risks of AI systems?",
    "o": [
     "AI risks are not assessed.",
@@ -227,6 +248,10 @@
    "na": 0,
    "p": 2,
    "src": "ISO",
+   "act": [
+    "27"
+   ],
+   "ag": 1,
    "q": "Do you evaluate how your AI systems affect people and society?",
    "o": [
     "This has never been considered.",
@@ -249,7 +274,13 @@
    ],
    "na": 0,
    "p": 1,
-   "src": "NIST",
+   "src": "ACT",
+   "act": [
+    "5",
+    "6",
+    "26"
+   ],
+   "ag": 0,
    "q": "How ready are you for AI regulation such as the EU AI Act and KVKK/GDPR (or your country's own data protection law)?",
    "o": [
     "We have not looked at which rules apply to us.",
@@ -257,7 +288,7 @@
     "We know our role and the risk class of our main systems; gaps are listed.",
     "A compliance plan is under way with owners, deadlines and evidence for each obligation."
    ],
-   "a": "Determine your role and the risk class of each system, then turn the gaps into a dated compliance plan."
+   "a": "Rule out prohibited uses first, then determine your role and the risk class of each system and turn the gaps into a dated compliance plan."
   },
   {
    "id": "t2",
@@ -267,6 +298,8 @@
    "na": 0,
    "p": 3,
    "src": "ITGT",
+   "act": [],
+   "ag": -1,
    "q": "How do you handle overlapping requirements such as ISO 42001, ISO 27001, the EU AI Act and KVKK/GDPR (or your country's own data protection law)?",
    "o": [
     "We have not looked at them together.",
@@ -277,21 +310,31 @@
    "a": "Map all requirements to one control set, so that each piece of evidence is collected once and used many times."
   },
   {
-   "id": "t3",
+   "id": "e1",
    "d": 2,
-   "iso": [],
-   "nist": [],
-   "na": 0,
-   "p": 1,
-   "src": "ITGT",
-   "q": "When an AI project needs data, who decides whether it can be used?",
-   "o": [
-    "Nobody in particular; the team uses what it can reach.",
-    "IT decides, mostly on technical grounds.",
-    "Data owners are named, but projects often go around them.",
-    "A business data owner decides against clear criteria, within a set time."
+   "iso": [
+    "A.6.2.8"
    ],
-   "a": "Name a business owner for each critical data set and give them clear criteria and a deadline for AI requests."
+   "nist": [
+    "MEASURE 2.4"
+   ],
+   "na": 0,
+   "p": 2,
+   "src": "ACT",
+   "act": [
+    "12",
+    "19",
+    "26(6)"
+   ],
+   "ag": 2,
+   "q": "Could you show afterwards what an AI system did and why?",
+   "o": [
+    "No, no records are kept.",
+    "Some systems keep logs, but nobody manages them.",
+    "Logging is defined for critical systems; retention and access are unclear.",
+    "Every relevant system logs events automatically, with a set retention period and controlled access."
+   ],
+   "a": "Turn on automatic logging for every relevant system and set a retention period; the EU AI Act asks for at least six months for high-risk systems."
   },
   {
    "id": "d2",
@@ -307,6 +350,11 @@
    "na": 1,
    "p": 2,
    "src": "ISO",
+   "act": [
+    "10",
+    "26(4)"
+   ],
+   "ag": 2,
    "q": "How do you ensure that training and test data are fit for purpose?",
    "o": [
     "Data quality is left to whoever builds the model.",
@@ -328,6 +376,10 @@
    "na": 0,
    "p": 1,
    "src": "NIST",
+   "act": [
+    "26(9)"
+   ],
+   "ag": 2,
    "q": "How is personal and confidential data protected in AI systems?",
    "o": [
     "There is no measure specific to AI.",
@@ -345,6 +397,8 @@
    "na": 0,
    "p": 1,
    "src": "ITGT",
+   "act": [],
+   "ag": -1,
    "q": "What do you know about the AI tools employees use on their own?",
    "o": [
     "Nothing; we have not looked.",
@@ -369,6 +423,10 @@
    "na": 0,
    "p": 2,
    "src": "ISO",
+   "act": [
+    "25"
+   ],
+   "ag": 0,
    "q": "How do you manage AI that comes from suppliers and partners?",
    "o": [
     "Supplier AI is not reviewed separately.",
@@ -392,6 +450,10 @@
    "na": 0,
    "p": 2,
    "src": "ISO",
+   "act": [
+    "15"
+   ],
+   "ag": 3,
    "q": "What must an AI system pass before it goes live?",
    "o": [
     "There is no approval step.",
@@ -407,7 +469,6 @@
    "iso": [
     "10.2",
     "A.6.2.6",
-    "A.6.2.8",
     "A.8.4"
    ],
    "nist": [
@@ -418,6 +479,12 @@
    "na": 0,
    "p": 2,
    "src": "NIST",
+   "act": [
+    "26(5)",
+    "72",
+    "73"
+   ],
+   "ag": 5,
    "q": "What happens when a live AI system drifts or fails?",
    "o": [
     "We would probably not notice; there is no monitoring or plan.",
@@ -428,21 +495,31 @@
    "a": "Define thresholds, alerts and logs for live systems, then write and rehearse the incident and rollback procedure."
   },
   {
-   "id": "t5",
+   "id": "e2",
    "d": 3,
-   "iso": [],
-   "nist": [],
+   "iso": [
+    "A.6.2.3",
+    "A.6.2.7"
+   ],
+   "nist": [
+    "MAP 2.2"
+   ],
    "na": 0,
    "p": 2,
-   "src": "ITGT",
-   "q": "What happens after a successful AI pilot?",
-   "o": [
-    "Usually nothing; pilots stay pilots.",
-    "It grows if someone pushes for it.",
-    "There is a path to production, but ownership and budget are settled late.",
-    "Owner, budget and scaling criteria are agreed before the pilot starts."
+   "src": "ACT",
+   "act": [
+    "11",
+    "13"
    ],
-   "a": "Do not start a pilot without an owner, a production budget and written criteria for scaling or stopping."
+   "ag": 3,
+   "q": "If an authority or a customer asked for the file on an AI system, what could you show?",
+   "o": [
+    "Nothing ready.",
+    "Scattered notes that the team would have to collect.",
+    "A file for some systems, not always up to date.",
+    "A current file for every relevant system: purpose, design, data, tests, limits and instructions for use."
+   ],
+   "a": "Create one technical file per system covering purpose, design, data, tests, limits and instructions, and update it with every change."
   },
   {
    "id": "t6",
@@ -452,6 +529,8 @@
    "na": 0,
    "p": 1,
    "src": "ITGT",
+   "act": [],
+   "ag": -1,
    "q": "Is it clear which AI systems decide and which only recommend?",
    "o": [
     "No, the distinction has never been made.",
@@ -476,6 +555,10 @@
    "na": 0,
    "p": 2,
    "src": "ISO",
+   "act": [
+    "4"
+   ],
+   "ag": 4,
    "q": "Do people have the skills to use and oversee AI?",
    "o": [
     "There is no training.",
@@ -501,6 +584,12 @@
    "na": 0,
    "p": 2,
    "src": "NIST",
+   "act": [
+    "26(7)",
+    "50",
+    "86"
+   ],
+   "ag": 4,
    "q": "Are people told when AI is involved, and can they object?",
    "o": [
     "No information is given and there is no channel.",
@@ -511,21 +600,30 @@
    "a": "Tell people where AI is involved in one standard text, and open a protected channel with a set response time."
   },
   {
-   "id": "t7",
+   "id": "e3",
    "d": 4,
-   "iso": [],
-   "nist": [],
-   "na": 0,
-   "p": 3,
-   "src": "ITGT",
-   "q": "How do teams see AI governance?",
-   "o": [
-    "Most do not know it exists.",
-    "As an obstacle; they try to work around it.",
-    "They accept it, but involve it late.",
-    "As support; they involve it early because it speeds up their work."
+   "iso": [
+    "A.8.2"
    ],
-   "a": "Offer teams a single entry point with quick answers, and join projects at the idea stage instead of at approval."
+   "nist": [
+    "MEASURE 2.8"
+   ],
+   "na": 0,
+   "p": 2,
+   "src": "ACT",
+   "act": [
+    "50(2)",
+    "50(4)"
+   ],
+   "ag": 4,
+   "q": "Do you label content that AI has produced or altered?",
+   "o": [
+    "No, this has not been considered.",
+    "It is left to each person.",
+    "There is a rule, but it is not applied to every channel.",
+    "Labeling is standard for text, image, audio and video, and is checked before publication."
+   ],
+   "a": "Set one labeling rule for AI-generated text, image, audio and video, and add it to the publication checklist."
   },
   {
    "id": "t8",
@@ -535,6 +633,8 @@
    "na": 0,
    "p": 2,
    "src": "ITGT",
+   "act": [],
+   "ag": -1,
    "q": "Who answers for the benefit of an AI system after it goes live?",
    "o": [
     "Nobody; the project closes at launch.",
@@ -552,6 +652,8 @@
    "na": 0,
    "p": 2,
    "src": "ITGT",
+   "act": [],
+   "ag": -1,
    "q": "How long does it take to approve an AI initiative?",
    "o": [
     "Nobody can say; there is no defined path.",
@@ -562,21 +664,27 @@
    "a": "Set approval times by risk class, open a fast lane for low-risk uses and measure how long decisions take."
   },
   {
-   "id": "t10",
+   "id": "e4",
    "d": 5,
    "iso": [],
-   "nist": [],
+   "nist": [
+    "MAP 3.2"
+   ],
    "na": 0,
    "p": 3,
-   "src": "ITGT",
-   "q": "What do you do with AI initiatives that do not deliver?",
-   "o": [
-    "They continue; nobody checks.",
-    "They are discussed, but rarely stopped.",
-    "Stop criteria exist, but are not applied consistently.",
-    "The portfolio is reviewed regularly; weak initiatives stop and their budget moves to stronger ones."
+   "src": "ACT",
+   "act": [
+    "99"
    ],
-   "a": "Review the AI portfolio every quarter and move the budget of initiatives that miss their criteria to stronger ones."
+   "ag": 0,
+   "q": "Are compliance costs and penalty exposure part of your AI business case?",
+   "o": [
+    "No, they have never been calculated.",
+    "They are mentioned as a risk, without figures.",
+    "They are estimated for large projects only.",
+    "Every relevant initiative includes compliance cost and penalty exposure, and they affect the decision."
+   ],
+   "a": "Add two lines to every AI business case: compliance cost and penalty exposure. EU AI Act fines reach EUR 35 million or 7% of worldwide turnover for prohibited uses, and EUR 15 million or 3% for most other breaches."
   },
   {
    "id": "v3",
@@ -593,6 +701,8 @@
    "na": 0,
    "p": 3,
    "src": "ISO",
+   "act": [],
+   "ag": -1,
    "q": "Is your AI governance independently checked?",
    "o": [
     "No checks are made.",

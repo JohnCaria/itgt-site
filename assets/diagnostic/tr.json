@@ -38,12 +38,20 @@
   "MEASURE": "Ölçme (Measure)",
   "MANAGE": "Yönetme (Manage)"
  },
+ "actG": [
+  "Sınıflandırma, roller ve cezalar (m. 5, 6, 25, 26, 99)",
+  "Risk ve etki değerlendirmesi (m. 9, 27)",
+  "Veri ve kayıtlar (m. 10, 12, 19, 26)",
+  "Dokümantasyon ve test (m. 11, 13, 15)",
+  "Okuryazarlık ve şeffaflık (m. 4, 26, 50, 86)",
+  "İzleme ve ciddi olaylar (m. 26, 72, 73)"
+ ],
  "ui": {
   "kicker": "AI-GMM öz değerlendirme",
   "title": "Dürüst bir cevapla başlayın",
   "intro": "Altı alanda 24 soru, yaklaşık on dakika. Her soruda olması gerekeni değil, bugün işlerin nasıl yürüdüğünü en iyi anlatan ifadeyi seçin.",
   "facts": [
-   "9 soru ISO/IEC 42001, 5 soru NIST AI RMF, 10 soru ITGT yaklaşımı temelli",
+   "9 soru ISO/IEC 42001, 6 soru ITGT yaklaşımı, 5 soru EU AI Act, 4 soru NIST AI RMF temelli",
    "Sonuç ekranda açılır, e-posta adresi istenmez"
   ],
   "role": "Rolünüz (isteğe bağlı)",
@@ -93,9 +101,10 @@
   "now": "Bugün",
   "allgood": "Sorulan tüm kontroller işliyor. Sıradaki adım bağımsız doğrulama.",
   "top": "Seviye 5 bağımsız kanıt gerektirir, bu nedenle öz değerlendirme Seviye 4'te durur.",
-  "std": "Standart görünümü",
+  "std": "Standart ve mevzuat görünümü",
+  "actT": "EU AI Act",
   "itgt": "ITGT yaklaşımı",
-  "stdP": "İki çerçeveye bağlı 14 sorunun gösterge niteliğinde okuması. ITGT yaklaşımına ait 10 soru burada sayılmaz. Denetim veya uygunluk beyanı değildir.",
+  "stdP": "Üç kaynağa bağlı 18 sorunun gösterge niteliğinde okuması. ITGT yaklaşımına ait 6 soru burada sayılmaz. Denetim veya uygunluk beyanı değildir.",
   "iso": "ISO/IEC 42001:2023",
   "nist": "NIST AI RMF 1.0",
   "cta": "Bu sonucu birlikte değerlendirelim",
@@ -118,6 +127,8 @@
    "na": 0,
    "p": 1,
    "src": "ISO",
+   "act": [],
+   "ag": -1,
    "q": "Yapay zekanın nasıl geliştirileceğini, satın alınacağını ve kullanılacağını belirleyen bir politikanız var mı?",
    "o": [
     "Politika yok; her ekip kendi kuralını koyuyor.",
@@ -142,6 +153,8 @@
    "na": 0,
    "p": 1,
    "src": "ISO",
+   "act": [],
+   "ag": -1,
    "q": "Yapay zeka kararlarının hesabını kim veriyor?",
    "o": [
     "Bir sistemi kimin onayladığı ve sonucundan kimin sorumlu olduğu belirsiz.",
@@ -164,6 +177,8 @@
    "na": 0,
    "p": 1,
    "src": "NIST",
+   "act": [],
+   "ag": -1,
    "q": "Kurumda hangi yapay zeka sistemlerinin kullanıldığını biliyor musunuz?",
    "o": [
     "Hayır, bir liste yok.",
@@ -181,6 +196,8 @@
    "na": 0,
    "p": 1,
    "src": "ITGT",
+   "act": [],
+   "ag": -1,
    "q": "Yapay zeka yönetim kurulunun veya icra komitesinin önüne nasıl geliyor?",
    "o": [
     "Gelmiyor.",
@@ -204,6 +221,10 @@
    "na": 0,
    "p": 1,
    "src": "ISO",
+   "act": [
+    "9"
+   ],
+   "ag": 1,
    "q": "Yapay zeka sistemlerinin risklerini nasıl değerlendiriyorsunuz?",
    "o": [
     "Yapay zeka riskleri değerlendirilmiyor.",
@@ -227,6 +248,10 @@
    "na": 0,
    "p": 2,
    "src": "ISO",
+   "act": [
+    "27"
+   ],
+   "ag": 1,
    "q": "Yapay zeka sistemlerinizin insanlar ve toplum üzerindeki etkisini değerlendiriyor musunuz?",
    "o": [
     "Bu konu hiç ele alınmadı.",
@@ -249,7 +274,13 @@
    ],
    "na": 0,
    "p": 1,
-   "src": "NIST",
+   "src": "ACT",
+   "act": [
+    "5",
+    "6",
+    "26"
+   ],
+   "ag": 0,
    "q": "EU AI Act ve KVKK/GDPR (veya ülkenizin kendi veri koruma kanunu) gibi düzenlemelere ne kadar hazırsınız?",
    "o": [
     "Hangi kuralların bizi bağladığına bakmadık.",
@@ -257,7 +288,7 @@
     "Rolümüzü ve başlıca sistemlerin risk sınıfını biliyoruz, boşluklar listelendi.",
     "Uyum planı yürüyor; her yükümlülüğün sahibi, tarihi ve kanıtı var."
    ],
-   "a": "Kurumunuzun rolünü ve her sistemin risk sınıfını belirleyin, boşlukları tarihli bir uyum planına çevirin."
+   "a": "Önce yasaklı kullanımları eleyin; ardından kurumunuzun rolünü ve her sistemin risk sınıfını belirleyip boşlukları tarihli bir uyum planına çevirin."
   },
   {
    "id": "t2",
@@ -267,6 +298,8 @@
    "na": 0,
    "p": 3,
    "src": "ITGT",
+   "act": [],
+   "ag": -1,
    "q": "ISO 42001, ISO 27001, EU AI Act ve KVKK/GDPR (veya ülkenizin kendi veri koruma kanunu) gibi örtüşen gereklilikleri nasıl yönetiyorsunuz?",
    "o": [
     "Bunlara birlikte hiç bakmadık.",
@@ -277,21 +310,31 @@
    "a": "Tüm gereklilikleri tek bir kontrol setine bağlayın; her kanıt bir kez toplansın, her yerde kullanılsın."
   },
   {
-   "id": "t3",
+   "id": "e1",
    "d": 2,
-   "iso": [],
-   "nist": [],
-   "na": 0,
-   "p": 1,
-   "src": "ITGT",
-   "q": "Bir yapay zeka projesi veri istediğinde, kullanılıp kullanılamayacağına kim karar veriyor?",
-   "o": [
-    "Belirli biri yok; ekip ulaşabildiğini kullanıyor.",
-    "BT, çoğunlukla teknik gerekçelerle karar veriyor.",
-    "Veri sahipleri belli ancak projeler çoğu zaman onları atlıyor.",
-    "İş birimindeki veri sahibi, net kriterlere göre ve belirli sürede karar veriyor."
+   "iso": [
+    "A.6.2.8"
    ],
-   "a": "Her kritik veri setine iş biriminden bir sahip atayın; yapay zeka talepleri için net kriter ve yanıt süresi verin."
+   "nist": [
+    "MEASURE 2.4"
+   ],
+   "na": 0,
+   "p": 2,
+   "src": "ACT",
+   "act": [
+    "12",
+    "19",
+    "26(6)"
+   ],
+   "ag": 2,
+   "q": "Bir yapay zeka sisteminin ne yaptığını ve neden yaptığını sonradan gösterebilir misiniz?",
+   "o": [
+    "Hayır, kayıt tutulmuyor.",
+    "Bazı sistemler kayıt tutuyor, yöneten kimse yok.",
+    "Kritik sistemler için kayıt tanımlı, saklama süresi ve erişim belirsiz.",
+    "İlgili her sistem olayları otomatik kaydediyor, saklama süresi belli ve erişim kontrollü."
+   ],
+   "a": "İlgili her sistemde otomatik kaydı açın ve saklama süresi belirleyin; EU AI Act yüksek riskli sistemler için en az altı ay istiyor."
   },
   {
    "id": "d2",
@@ -307,6 +350,11 @@
    "na": 1,
    "p": 2,
    "src": "ISO",
+   "act": [
+    "10",
+    "26(4)"
+   ],
+   "ag": 2,
    "q": "Eğitim ve test verisinin amaca uygunluğunu nasıl güvence altına alıyorsunuz?",
    "o": [
     "Veri kalitesi modeli geliştiren kişiye bırakılmış.",
@@ -328,6 +376,10 @@
    "na": 0,
    "p": 1,
    "src": "NIST",
+   "act": [
+    "26(9)"
+   ],
+   "ag": 2,
    "q": "Yapay zeka sistemlerinde kişisel ve gizli veriyi nasıl koruyorsunuz?",
    "o": [
     "Yapay zekaya özgü bir önlem yok.",
@@ -345,6 +397,8 @@
    "na": 0,
    "p": 1,
    "src": "ITGT",
+   "act": [],
+   "ag": -1,
    "q": "Çalışanların kendi başına kullandığı yapay zeka araçları hakkında ne biliyorsunuz?",
    "o": [
     "Hiçbir şey; bakmadık.",
@@ -369,6 +423,10 @@
    "na": 0,
    "p": 2,
    "src": "ISO",
+   "act": [
+    "25"
+   ],
+   "ag": 0,
    "q": "Tedarikçi ve iş ortaklarından gelen yapay zekayı nasıl yönetiyorsunuz?",
    "o": [
     "Tedarikçi yapay zekası ayrıca incelenmiyor.",
@@ -392,6 +450,10 @@
    "na": 0,
    "p": 2,
    "src": "ISO",
+   "act": [
+    "15"
+   ],
+   "ag": 3,
    "q": "Bir yapay zeka sistemi canlıya alınmadan önce neleri geçmek zorunda?",
    "o": [
     "Bir onay adımı yok.",
@@ -407,7 +469,6 @@
    "iso": [
     "10.2",
     "A.6.2.6",
-    "A.6.2.8",
     "A.8.4"
    ],
    "nist": [
@@ -418,6 +479,12 @@
    "na": 0,
    "p": 2,
    "src": "NIST",
+   "act": [
+    "26(5)",
+    "72",
+    "73"
+   ],
+   "ag": 5,
    "q": "Canlıdaki bir yapay zeka sistemi saptığında veya hata yaptığında ne oluyor?",
    "o": [
     "Muhtemelen fark etmeyiz; izleme de plan da yok.",
@@ -428,21 +495,31 @@
    "a": "Canlı sistemler için eşik, alarm ve kayıt tanımlayın; olay ve geri alma prosedürünü yazın, tatbikatını yapın."
   },
   {
-   "id": "t5",
+   "id": "e2",
    "d": 3,
-   "iso": [],
-   "nist": [],
+   "iso": [
+    "A.6.2.3",
+    "A.6.2.7"
+   ],
+   "nist": [
+    "MAP 2.2"
+   ],
    "na": 0,
    "p": 2,
-   "src": "ITGT",
-   "q": "Başarılı bir yapay zeka pilotundan sonra ne oluyor?",
-   "o": [
-    "Genellikle hiçbir şey; pilot, pilot olarak kalıyor.",
-    "Biri sahiplenip iterse büyüyor.",
-    "Canlıya geçiş yolu tanımlı ancak sahiplik ve bütçe geç netleşiyor.",
-    "Sahip, bütçe ve ölçekleme kriterleri pilot başlamadan belirleniyor."
+   "src": "ACT",
+   "act": [
+    "11",
+    "13"
    ],
-   "a": "Sahibi, canlıya geçiş bütçesi ve ölçekleme veya durdurma kriteri yazılmadan pilot başlatmayın."
+   "ag": 3,
+   "q": "Bir otorite veya müşteri bir yapay zeka sisteminin dosyasını istese ne gösterebilirsiniz?",
+   "o": [
+    "Hazır bir şey yok.",
+    "Ekibin toplaması gereken dağınık notlar.",
+    "Bazı sistemler için bir dosya, her zaman güncel değil.",
+    "İlgili her sistem için güncel bir dosya: amaç, tasarım, veri, testler, sınırlar ve kullanım talimatı."
+   ],
+   "a": "Her sistem için amacı, tasarımı, veriyi, testleri, sınırları ve kullanım talimatını içeren tek bir teknik dosya açın, her değişiklikte güncelleyin."
   },
   {
    "id": "t6",
@@ -452,6 +529,8 @@
    "na": 0,
    "p": 1,
    "src": "ITGT",
+   "act": [],
+   "ag": -1,
    "q": "Hangi yapay zeka sisteminin karar verdiği, hangisinin yalnızca öneri sunduğu net mi?",
    "o": [
     "Hayır, bu ayrım hiç yapılmadı.",
@@ -476,6 +555,10 @@
    "na": 0,
    "p": 2,
    "src": "ISO",
+   "act": [
+    "4"
+   ],
+   "ag": 4,
    "q": "Çalışanlar yapay zekayı kullanacak ve denetleyecek yetkinliğe sahip mi?",
    "o": [
     "Eğitim yok.",
@@ -501,6 +584,12 @@
    "na": 0,
    "p": 2,
    "src": "NIST",
+   "act": [
+    "26(7)",
+    "50",
+    "86"
+   ],
+   "ag": 4,
    "q": "İnsanlar yapay zekanın devrede olduğunu biliyor ve itiraz edebiliyor mu?",
    "o": [
     "Bilgi verilmiyor, bir kanal da yok.",
@@ -511,21 +600,30 @@
    "a": "Yapay zekanın nerede devrede olduğunu tek bir standart metinle duyurun; bildirimde bulunanı koruyan, yanıt süresi belli bir kanal açın."
   },
   {
-   "id": "t7",
+   "id": "e3",
    "d": 4,
-   "iso": [],
-   "nist": [],
-   "na": 0,
-   "p": 3,
-   "src": "ITGT",
-   "q": "Ekipler yapay zeka yönetişimini nasıl görüyor?",
-   "o": [
-    "Çoğu varlığından haberdar değil.",
-    "Engel olarak; etrafından dolaşmaya çalışıyorlar.",
-    "Kabul ediyorlar ancak geç dahil ediyorlar.",
-    "Destek olarak; işlerini hızlandırdığı için erken dahil ediyorlar."
+   "iso": [
+    "A.8.2"
    ],
-   "a": "Ekiplere hızlı yanıt veren tek bir başvuru noktası sunun, projelere onay aşamasında değil fikir aşamasında katılın."
+   "nist": [
+    "MEASURE 2.8"
+   ],
+   "na": 0,
+   "p": 2,
+   "src": "ACT",
+   "act": [
+    "50(2)",
+    "50(4)"
+   ],
+   "ag": 4,
+   "q": "Yapay zekanın ürettiği veya değiştirdiği içeriği etiketliyor musunuz?",
+   "o": [
+    "Hayır, bu konu ele alınmadı.",
+    "Kişinin takdirine bırakılmış.",
+    "Kural var, her kanalda uygulanmıyor.",
+    "Metin, görsel, ses ve videoda etiketleme standart, yayından önce kontrol ediliyor."
+   ],
+   "a": "Yapay zeka üretimi metin, görsel, ses ve video için tek bir etiketleme kuralı koyun, yayın kontrol listesine ekleyin."
   },
   {
    "id": "t8",
@@ -535,6 +633,8 @@
    "na": 0,
    "p": 2,
    "src": "ITGT",
+   "act": [],
+   "ag": -1,
    "q": "Bir yapay zeka sistemi canlıya çıktıktan sonra faydasının hesabını kim veriyor?",
    "o": [
     "Kimse; proje canlıya geçişle kapanıyor.",
@@ -552,6 +652,8 @@
    "na": 0,
    "p": 2,
    "src": "ITGT",
+   "act": [],
+   "ag": -1,
    "q": "Bir yapay zeka girişiminin onaylanması ne kadar sürüyor?",
    "o": [
     "Kimse bilmiyor; tanımlı bir yol yok.",
@@ -562,21 +664,27 @@
    "a": "Onay sürelerini risk sınıfına göre belirleyin, düşük riskli kullanımlar için hızlı hat açın ve karar süresini ölçün."
   },
   {
-   "id": "t10",
+   "id": "e4",
    "d": 5,
    "iso": [],
-   "nist": [],
+   "nist": [
+    "MAP 3.2"
+   ],
    "na": 0,
    "p": 3,
-   "src": "ITGT",
-   "q": "Beklenen sonucu vermeyen yapay zeka girişimlerine ne yapıyorsunuz?",
-   "o": [
-    "Devam ediyorlar; kontrol eden yok.",
-    "Konuşuluyor ancak nadiren durduruluyor.",
-    "Durdurma kriterleri var, tutarlı uygulanmıyor.",
-    "Portföy düzenli gözden geçiriliyor; zayıf girişim duruyor, bütçesi güçlü olana aktarılıyor."
+   "src": "ACT",
+   "act": [
+    "99"
    ],
-   "a": "Yapay zeka portföyünü her çeyrek gözden geçirin, kriteri tutturamayan girişimin bütçesini güçlü olana aktarın."
+   "ag": 0,
+   "q": "Uyum maliyeti ve ceza riski yapay zeka iş gerekçenizde yer alıyor mu?",
+   "o": [
+    "Hayır, hiç hesaplanmadı.",
+    "Risk olarak anılıyor, rakam yok.",
+    "Yalnızca büyük projelerde tahmin ediliyor.",
+    "İlgili her girişim uyum maliyetini ve ceza riskini içeriyor, bunlar kararı etkiliyor."
+   ],
+   "a": "Her yapay zeka iş gerekçesine iki satır ekleyin: uyum maliyeti ve ceza riski. EU AI Act'te ceza üst sınırı yasaklı kullanımlarda 35 milyon avro veya dünya cirosunun %7'si, diğer ihlallerin çoğunda 15 milyon avro veya %3."
   },
   {
    "id": "v3",
@@ -593,6 +701,8 @@
    "na": 0,
    "p": 3,
    "src": "ISO",
+   "act": [],
+   "ag": -1,
    "q": "Yapay zeka yönetişiminiz bağımsız olarak denetleniyor mu?",
    "o": [
     "Denetim yapılmıyor.",
