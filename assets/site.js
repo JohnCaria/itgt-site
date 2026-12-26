@@ -3,6 +3,13 @@
   var reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
   // curtain out on arrival
   if (root.className.indexOf('cv-out') > -1 && cur && !reduce) { cur.className = 'curtain out'; setTimeout(function () { cur.className = 'curtain'; root.className = ''; }, 760); } else { root.className = ''; }
+  // pages cached before the test moved into the site still link to the old address: keep the visitor in the page's language
+  var tests = { en: '/ai-maturity-test/', tr: '/tr/ai-maturity-test/' }, REV = '20261226b';
+  Array.prototype.forEach.call(d.querySelectorAll('a[href*="//diagnostic.itgovernanceturkey.com"]'), function (a) {
+    a.href = tests[root.lang === 'tr' ? 'tr' : 'en'] + '?v=' + REV + '#test'; a.removeAttribute('target');
+  });
+  // replace a stale browser copy of the test pages, once per release
+  try { if (window.fetch && localStorage.getItem('itgt-rev') !== REV) Promise.all([fetch(tests.en, { cache: 'reload' }), fetch(tests.tr, { cache: 'reload' })]).then(function () { localStorage.setItem('itgt-rev', REV); }).catch(function () {}); } catch (e) {}
   // curtain in on internal navigation
   d.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a[data-nav],a[data-lang]') : null;
